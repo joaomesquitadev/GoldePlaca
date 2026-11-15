@@ -245,8 +245,8 @@ legend{padding:0;margin:0 0 8px;font:400 12px/1.5 var(--mono);letter-spacing:.2e
 .seg input:disabled+span{opacity:.55}
 .seg label:has(input:disabled){cursor:default}
 
-#pause,#end,#gmenu,#pwd{place-items:center;background:rgba(0,0,0,.78);padding:20px}
-#pause .card,#end .card,#gmenu .card,#pwd .card{width:min(460px,100%);text-align:center;display:flex;flex-direction:column;gap:16px;padding:32px}
+#pause,#end,#gmenu{place-items:center;background:rgba(0,0,0,.78);padding:20px}
+#pause .card,#end .card,#gmenu .card{width:min(460px,100%);text-align:center;display:flex;flex-direction:column;gap:16px;padding:32px}
 .card h2{margin:0;font:900 clamp(44px,5.4vw,60px)/1 var(--head);letter-spacing:-.03em;color:#fff}
 .card p{margin:0;font:400 16px/1.5 var(--ui);color:var(--muted)}
 #endScore{font:900 clamp(80px,10vw,120px)/.9 var(--head);letter-spacing:-.04em;color:#fff;font-variant-numeric:tabular-nums}
@@ -347,9 +347,9 @@ body:has(#menu:not([hidden]):not([data-step=splash])) #stage{scale:1.05}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}}
 #volPanel:not([hidden]){transform-origin:top right;animation:dropIn .3s var(--ease) both}
 @keyframes dropIn{from{opacity:0;transform:translateY(-8px) scale(.97)}}
-#pause,#end,#gmenu,#pwd{background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-#pause .card,#end .card,#gmenu .card,#pwd .card{background:rgba(0,0,0,.6);-webkit-backdrop-filter:none;backdrop-filter:none}
-#pause:not([hidden]),#end:not([hidden]),#gmenu:not([hidden]),#pwd:not([hidden]){animation:fadeIn .3s var(--ease) both}
+#pause,#end,#gmenu{background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#pause .card,#end .card,#gmenu .card{background:rgba(0,0,0,.6);-webkit-backdrop-filter:none;backdrop-filter:none}
+#pause:not([hidden]),#end:not([hidden]),#gmenu:not([hidden]){animation:fadeIn .3s var(--ease) both}
 /* pausa: o jogo continua visível; só um aviso no topo, sem fundo escuro nem botões (P despausa) */
 #pause{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none;place-items:start center;padding:clamp(100px,17vh,128px) 20px 0;overflow:visible}
 #pause .card{width:auto;flex-direction:row;align-items:center;gap:12px;padding:8px 18px;border-radius:999px;background:rgba(0,0,0,.72);border:1px solid rgba(161,254,160,.35);box-shadow:0 6px 24px rgba(0,0,0,.4)}
@@ -357,7 +357,7 @@ body:has(#menu:not([hidden]):not([data-step=splash])) #stage{scale:1.05}
 #pause .card p{margin:0;font-size:.8rem;opacity:.8;white-space:nowrap}
 #pause .card p::before{content:"";display:inline-block;width:1px;height:.9em;background:currentColor;opacity:.4;margin-right:12px;vertical-align:-.1em}
 #pause .stack{display:none}
-#pause:not([hidden]) .card,#end:not([hidden]) .card,#gmenu:not([hidden]) .card,#pwd:not([hidden]) .card{animation:cardIn .5s var(--ease) both}
+#pause:not([hidden]) .card,#end:not([hidden]) .card,#gmenu:not([hidden]) .card{animation:cardIn .5s var(--ease) both}
 @keyframes fadeIn{from{opacity:0}}
 @keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.96)}}
 
@@ -400,8 +400,9 @@ body:has(#menu:not([hidden]):not([data-step=splash])) #stage{scale:1.05}
 .segbar button:disabled{cursor:default}
 .segbar button:disabled:not([aria-pressed=true]){opacity:.5}
 .segbar button:focus-visible{outline:2px solid var(--green);outline-offset:-4px}
-.pwd-field{grid-template-columns:1fr;gap:6px;text-align:left}
-#pwd .card h2{font-size:clamp(34px,4.4vw,46px)}
+.field-err{margin:-4px 0 0;padding-left:172px;font:500 14px/1.4 var(--ui);color:#ff9a8f;text-align:left}
+.field input[aria-invalid=true]{border-color:#ff9a8f;box-shadow:0 0 0 1px #ff9a8f}
+@media (max-width:640px){.field-err{padding-left:4px;margin-top:-6px}}
 /* celular: controles de toque e tela deitada */
 body.touch #stage{animation:none!important;scale:1!important;transition:none}
 html,body{overscroll-behavior:none}
@@ -410,11 +411,11 @@ html,body{overscroll-behavior:none}
 #stickKnob{width:42%;height:42%;border-radius:50%;background:var(--green);transition:transform .08s linear;pointer-events:none}
 #kickBtn{position:absolute;right:max(22px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:clamp(120px,34vh,170px);aspect-ratio:1;border-radius:50%;border:1.5px solid var(--glass-line);background:rgba(0,0,0,.38);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:600 20px/1 var(--ui);letter-spacing:.02em;pointer-events:auto;touch-action:none;-webkit-tap-highlight-color:transparent;transition:transform .12s var(--ease),background .12s,color .12s}
 #kickBtn.on{transform:scale(.94);background:var(--green);color:#000}
-#rotate{display:none;place-items:center;align-content:center;gap:14px;text-align:center;padding:28px;background:rgba(0,0,0,.92);z-index:60}
-#rotate svg{width:84px;height:84px;fill:none;stroke:var(--green);stroke-width:2.5;stroke-linecap:round;animation:turn 2.4s var(--ease) infinite}
+#rotate,#rotateMenu{display:none;place-items:center;align-content:center;gap:14px;text-align:center;padding:28px;background:rgba(0,0,0,.92);z-index:60}
+#rotate svg,#rotateMenu svg{width:84px;height:84px;fill:none;stroke:var(--green);stroke-width:2.5;stroke-linecap:round;animation:turn 2.4s var(--ease) infinite}
 @keyframes turn{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
-#rotate h2{margin:0;font:900 clamp(34px,10vw,48px)/1 var(--head);letter-spacing:-.03em}
-#rotate p{margin:0;max-width:28ch;font:400 17px/1.5 var(--ui);color:var(--muted)}
+#rotate h2,#rotateMenu h2{margin:0;font:900 clamp(34px,10vw,48px)/1 var(--head);letter-spacing:-.03em}
+#rotate p,#rotateMenu p{margin:0;max-width:28ch;font:400 17px/1.5 var(--ui);color:var(--muted)}
 body.touch #hint,body.touch #hintMini,body.touch .keys2{display:none!important}
 body.touch.playing{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 @media (orientation:portrait){body.touch.playing #rotate{display:grid}}
@@ -454,7 +455,7 @@ select option:checked{background:#a1fea0;color:#000}
   #tools{top:max(8px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right))}
   #chat{bottom:8px;left:50%;transform:translateX(-50%);width:min(300px,34vw)}
   #goal{padding-top:64px;gap:10px}
-  #pause .card,#end .card,#gmenu .card,#pwd .card{padding:18px;gap:10px}
+  #pause .card,#end .card,#gmenu .card{padding:18px;gap:10px}
 }
 @media (pointer:coarse){
   .btn,.tab,.segbar button,.icon-btn{min-height:44px}
@@ -469,8 +470,13 @@ body.touch.playing .b-row,body.touch.playing .b-sub{background:rgba(0,0,0,.72)}
 body.touch.playing #stick,body.touch.playing #kickBtn{background:rgba(0,0,0,.5)}
 body.touch button,body.touch .seat,body.touch .seg label,body.touch .tab{-webkit-tap-highlight-color:transparent}
 #stick,#kickBtn{will-change:transform}
+/* celular: sem a bolinha fixa do canto e sem controles de áudio */
+body.touch .brand,body.touch #audioBtn,body.touch #btnVol,body.touch #volPanel{display:none!important}
 #chatForm{display:flex;gap:6px;align-items:center}
 #chatForm input{flex:1;min-width:0}
+#chatQuick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px;border:1px solid var(--green);border-radius:var(--r);background:#000;pointer-events:auto}
+#chatQuick .btn{min-height:40px;padding:6px 16px}
+#chatQuick .icon-btn{width:40px;height:40px;margin-left:auto}
 #chatSend,#chatClose{display:none;flex:none;background:rgba(0,0,0,.8)}
 body.touch #chatSend,body.touch #chatClose{display:grid}
 #chat.inline #chatClose{display:none!important}
@@ -486,8 +492,11 @@ body.touch.playing #chat input{font-size:16px;padding:8px 14px;min-height:40px}
 #volPanel{max-height:calc(100dvh - 80px);overflow:auto}
 @media (max-height:520px){#volPanel{width:min(560px,calc(100vw - 24px));grid-template-columns:1fr 1fr;gap:8px 22px;padding:12px 18px}#volPanel h2,#volPanel .vol-mute{grid-column:1/-1}#volPanel h2{font-size:20px}}
 /* aviso de girar: tela cheia e opaca, sem deixar o jogo, o placar nem os controles aparecerem por trás */
-#rotate{z-index:100;background:radial-gradient(120% 80% at 50% 38%,#0f2a17 0,#050b07 60%,#000 100%)}
+#rotate,#rotateMenu{z-index:100;background:radial-gradient(120% 80% at 50% 38%,#0f2a17 0,#050b07 60%,#000 100%)}
 @media (orientation:portrait){body.touch.playing #rotate{display:grid}body.touch.playing #stage,body.touch.playing #board,body.touch.playing #tools,body.touch.playing #chat,body.touch.playing #touch,body.touch.playing #goal,body.touch.playing #hint,body.touch.playing #hintMini{visibility:hidden}}
+@keyframes turnBack{0%,20%{transform:rotate(-90deg)}60%,100%{transform:rotate(0)}}
+#rotateMenu svg{animation-name:turnBack}
+@media (orientation:landscape) and (max-height:520px){body.touch:not(.playing) #rotateMenu{display:grid}}
 /* botões de toque: menores, no alcance do polegar, com anel e marca clara de onde tocar */
 body.touch #stick,body.touch #kickBtn{width:clamp(104px,31vh,142px);border:2px solid rgba(161,254,160,.5);background:radial-gradient(circle at 50% 40%,rgba(161,254,160,.14),rgba(0,0,0,.5) 70%);box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 0 0 6px rgba(0,0,0,.18)}
 body.touch #stick{left:max(26px,calc(env(safe-area-inset-left) + 14px));bottom:max(24px,calc(env(safe-area-inset-bottom) + 12px))}
@@ -629,8 +638,9 @@ body.touch.playing #chat li{padding:2px 10px;font-size:12px;line-height:1.3}
       <form class="hostbox" id="joinBox" autocomplete="off" hidden>
         <label class="field"><span>Apelido</span><input id="jNick" type="text" maxlength="16" placeholder="Seu apelido"></label>
         <label class="field"><span>Código da Sala</span><input id="fCode" type="text" maxlength="5" spellcheck="false" autocapitalize="characters" placeholder="ABCDE"></label>
-        <label class="field"><span>Senha</span><input id="jPass" type="password" maxlength="20" autocomplete="new-password" placeholder="Só se a sala tiver"></label>
-        <p class="dlg-note">Peça o código de 5 letras ao anfitrião da sala. Se a sala tiver senha e você não digitar aqui, pedimos em seguida.</p>
+        <label class="field"><span>Senha</span><input id="jPass" type="password" maxlength="20" autocomplete="new-password" placeholder="Só se a sala tiver" aria-describedby="jPassErr"></label>
+        <p class="field-err" id="jPassErr" role="alert" hidden></p>
+        <p class="dlg-note">Peça o código de 5 letras ao anfitrião da sala. Se a sala tiver senha, digite no campo Senha.</p>
       </form>
       <form class="hostbox" id="hostBox" autocomplete="off" hidden>
         <label class="field"><span>Apelido</span><input id="hNick" type="text" maxlength="16" placeholder="Seu apelido"></label>
@@ -685,13 +695,6 @@ body.touch.playing #chat li{padding:2px 10px;font-size:12px;line-height:1.3}
   <div class="card"><h2 id="gmenuT">Menu</h2><p id="gmenuText"></p>
     <div class="stack"><button class="btn primary" id="gmenuBack" type="button">Continuar</button><button class="btn ghost" id="gmenuExit" type="button"></button></div></div>
 </section>
-<section id="pwd" class="screen" hidden role="dialog" aria-modal="true" aria-labelledby="pwdT">
-  <form class="card" id="pwdForm" autocomplete="off">
-    <h2 id="pwdT">Sala com Senha</h2><p id="pwdText"></p>
-    <label class="field pwd-field"><span>Senha</span><input id="pPass" type="password" maxlength="20" autocomplete="new-password" placeholder="Senha da sala"></label>
-    <div class="stack"><button class="btn primary" type="submit">Entrar</button><button class="btn ghost" id="pwdCancel" type="button">Cancelar</button></div>
-  </form>
-</section>
 <section id="end" class="screen" hidden>
   <div class="card"><p>Fim de Jogo</p><div id="endScore"></div><div id="endWho"></div><p id="endNote" hidden>Aguardando o anfitrião para a revanche.</p>
     <div class="stack"><button class="btn primary" id="again" type="button">Revanche</button><button class="btn ghost" id="toMenu" type="button">Ir para o Menu</button></div></div>
@@ -699,6 +702,7 @@ body.touch.playing #chat li{padding:2px 10px;font-size:12px;line-height:1.3}
 
 <div id="chat" hidden>
   <ul id="chatLog" aria-live="polite"></ul>
+  <div id="chatQuick" hidden role="group" aria-label="Mensagens rápidas"></div>
   <form id="chatForm" hidden><input id="chatInput" type="text" maxlength="140" autocomplete="off" enterkeyhint="send" placeholder="Digite e aperte Enter" aria-label="Mensagem do chat">
     <button class="icon-btn" id="chatSend" type="submit" aria-label="Enviar mensagem"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-7z"/></svg></button>
     <button class="icon-btn" id="chatClose" type="button" aria-label="Fechar o chat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
@@ -708,6 +712,10 @@ body.touch.playing #chat li{padding:2px 10px;font-size:12px;line-height:1.3}
   <div id="stick" role="application" aria-label="Direcional"><i id="stickKnob"></i></div>
   <button id="kickBtn" type="button" aria-label="Chutar">Chutar</button>
 </div>
+<section id="rotateMenu" class="screen" role="alert">
+  <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="8" width="24" height="48" rx="5"/><path d="M50 18c6 3 9 8 9 14M8 46c-4-4-5-9-4-14"/></svg>
+  <h2>Vire o Celular</h2><p>Deixe o celular em pé para ver o menu. Deite a tela só na hora de jogar.</p>
+</section>
 <section id="rotate" class="screen" role="alert">
   <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="8" width="24" height="48" rx="5"/><path d="M50 18c6 3 9 8 9 14M8 46c-4-4-5-9-4-14"/></svg>
   <h2>Gire o Celular</h2><p>O Gol de Placa fica melhor com a tela deitada.</p>
@@ -1851,7 +1859,7 @@ document.querySelectorAll('#hostBox input,#hostBox select,#opts input').forEach(
 function setMode(m) {
   if (ui.mode === m) return;
   if (ui.net) leaveRoom();
-  ui.mode = m; netMsg(''); if (m === 'host') prefillHost(); else if (m === 'join') { $('fCode').value = ''; $('jPass').value = ''; $('jNick').value = store.get('nick', ''); } render(); startDemo();
+  ui.mode = m; netMsg(''); if (m === 'host') prefillHost(); else if (m === 'join') { $('fCode').value = ''; $('jPass').value = ''; passErr(''); $('jNick').value = store.get('nick', ''); } render(); startDemo();
 }
 function prefillHost() {
   const nick = store.get('nick', '');
@@ -1923,18 +1931,20 @@ function placeChat() {                                       // no menu fica den
   if (c.parentNode !== host) host.appendChild(c);
   c.classList.toggle('inline', chatInMenu());
   c.hidden = !ui.net;
-  $('chatForm').hidden = !chatInMenu();
+  $('chatForm').hidden = !chatInMenu(); $('chatQuick').hidden = true;
   c.classList.toggle('open', chatInMenu());
 }
 function openChat() {
   if (!ui.net || chatInMenu()) return;
-  $('chat').classList.add('open'); $('chatForm').hidden = false; keys.clear(); $('chatInput').focus();
+  $('chat').classList.add('open'); keys.clear();
+  if (touchMode) { $('chatQuick').hidden = false; $('chatForm').hidden = true; return; }       // celular: frases rápidas, sem teclado
+  $('chatForm').hidden = false; $('chatInput').focus();
 }
 $('chatClose').onclick = () => closeChat();
 $('chatInput').addEventListener('blur', () => setTimeout(layout, 120));
 function closeChat() {
   if (chatInMenu()) return;
-  $('chatInput').blur(); $('chatInput').value = ''; $('chatForm').hidden = true; $('chat').classList.remove('open');
+  $('chatInput').blur(); $('chatInput').value = ''; $('chatForm').hidden = true; $('chatQuick').hidden = true; $('chat').classList.remove('open');
 }
 // Censura: xingamentos e ofensas racistas viram ***. Compara a palavra sem acentos, sem letras repetidas e com números/símbolos trocados por letras (p0rr4, put@).
 const CHAT_GAP = 1500;                                        // intervalo mínimo entre mensagens da mesma pessoa
@@ -1958,15 +1968,26 @@ function relayChat(n, nick, text, id) {                      // anfitrião: limi
   addChat(nick, text); netSend({t:'chat', nick, text});
 }
 let chatSentAt = 0;
+function sendChat(text) {                                     // true se saiu; false se esperou o intervalo ou não há sala
+  const n = ui.net; if (!n || !text) return false;
+  if (Date.now() - chatSentAt < CHAT_GAP) { chatSys('Calma! Espere um instante para enviar outra mensagem.'); return false; }
+  chatSentAt = Date.now();
+  if (n.role === 'host') relayChat(n, n.nick, text, 0); else netSend({t:'chat', text});
+  return true;
+}
 $('chatForm').onsubmit = e => {
   e.preventDefault();
-  const text = $('chatInput').value.trim(), n = ui.net;
-  if (!n || !text) { $('chatInput').value = ''; closeChat(); return; }
-  if (Date.now() - chatSentAt < CHAT_GAP) { chatSys('Calma! Espere um instante para enviar outra mensagem.'); return; }   // mantém o texto digitado
-  chatSentAt = Date.now(); $('chatInput').value = '';
-  if (n.role === 'host') relayChat(n, n.nick, text, 0); else netSend({t:'chat', text});
-  closeChat();
+  const text = $('chatInput').value.trim();
+  if (!text) { $('chatInput').value = ''; closeChat(); return; }
+  if (sendChat(text)) { $('chatInput').value = ''; closeChat(); }          // se esperou o intervalo, mantém o texto digitado
 };
+// Celular: o teclado do sistema ocupa quase a tela deitada, então o chat abre com frases rápidas; "Digitar" chama o teclado só se a pessoa quiser.
+(() => {
+  const q = $('chatQuick'), mk = (cls, txt) => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; if (txt) b.textContent = txt; return b; };
+  ['Boa!', 'Passa!', 'Valeu!', 'Calma!', 'Bora!', 'GG'].forEach(t => { const b = mk('btn ghost small', t); b.onclick = () => { if (sendChat(t)) closeChat(); }; q.appendChild(b); });
+  const typ = mk('btn primary small', 'Digitar'); typ.onclick = () => { q.hidden = true; $('chatForm').hidden = false; $('chatInput').focus(); }; q.appendChild(typ);
+  const x = mk('icon-btn', ''); x.setAttribute('aria-label', 'Fechar o chat'); x.innerHTML = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'; x.onclick = () => closeChat(); q.appendChild(x);
+})();
 $('chatInput').onkeydown = e => { if (e.key === 'Escape') { e.stopPropagation(); closeChat(); } };
 
 const cleanNick = s => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 16) || 'Jogador';
@@ -1974,22 +1995,17 @@ $('fCode').oninput = e => { e.target.value = e.target.value.toUpperCase().replac
 function submitJoin() {
   const nick = cleanNick($('jNick').value), code = $('fCode').value.trim().toUpperCase();
   if (code.length !== 5) { netMsg('O código tem 5 caracteres.'); $('fCode').focus(); return; }
-  store.set('nick', nick);
+  store.set('nick', nick); passErr('');
   joinRoom({nick, code, pass:$('jPass').value});
 }
-// Sala com senha: o anfitrião recusa com needPass e a janela de senha abre; a mesma janela volta se a senha estiver errada.
-function askPass(o, why) {
-  ui.pwd = o; $('pwdText').textContent = why || 'Esta sala tem senha.'; $('pPass').value = '';
-  $('pwd').hidden = false; $('pPass').focus({preventScroll:true});
+// Sala com senha: o anfitrião recusa com needPass e o erro aparece logo abaixo do campo Senha, sem abrir outra tela.
+function passErr(why) {
+  const e = $('jPassErr'), i = $('jPass');
+  e.textContent = why || ''; e.hidden = !why;
+  if (why) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid');
+  if (why) { i.focus({preventScroll:false}); i.select(); }
 }
-function closePass() { $('pwd').hidden = true; ui.pwd = null; }
-$('pwdForm').onsubmit = e => {
-  e.preventDefault(); const o = ui.pwd; if (!o) return;
-  if (!$('pPass').value) { $('pwdText').textContent = 'Digite a senha da sala.'; return; }
-  closePass(); joinRoom({nick:o.nick, code:o.code, pass:$('pPass').value});
-};
-$('pwdCancel').onclick = closePass;
-$('pPass').onkeydown = e => { if (e.key === 'Escape') { e.stopPropagation(); closePass(); } };
+$('jPass').addEventListener('input', () => passErr(''));
 $('joinBox').onsubmit = e => { e.preventDefault(); submitJoin(); };
 
 // ---------- Salas online (PeerJS) ----------
@@ -2386,7 +2402,7 @@ function onGuestData(n, d, timer) {
   if (d.t === 'denied') {
     clearTimeout(timer); const inMatch = g && g.net, jo = n.join;
     leaveRoom();
-    if (d.needPass && jo) { netMsg(''); render(); askPass(jo, d.why); return; }
+    if (d.needPass && jo) { netMsg(''); render(); passErr(d.why || 'Esta sala tem senha. Digite para entrar.'); return; }
     netMsg(d.why || 'Não foi possível entrar na sala.');
     if (inMatch) toMenu(); else render();
   }
@@ -2644,7 +2660,6 @@ addEventListener('pointerdown', () => audio.ensure(), {once:true});
 addEventListener('keydown', () => audio.ensure(), {once:true});
 
 addEventListener('keydown', e => {
-  if (e.code === 'Escape' && !$('pwd').hidden) { closePass(); return; }
   if (e.code === 'Escape' && !volPanel.hidden) { toggleVol(false); return; }
   const tg = e.target, typing = tg.tagName === 'SELECT' || (tg.tagName === 'INPUT' && (tg.type === 'text' || tg.type === 'password'));
   if (typing) return;
