@@ -3,11 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>try{if(matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad|iPod|Mobile|Tablet/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.classList.add('phone')}catch(e){}</script>
 <title>Gol de Placa</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3CclipPath%20id%3D%22b%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2215%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2228%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%226.5%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2228%22%20fill%3D%22none%22%20stroke%3D%22%23a1fea0%22%20stroke-width%3D%224%22%2F%3E%3Cg%20transform%3D%22translate(32%2032)%20scale(1.2667)%20translate(-32%20-32)%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2215%22%20fill%3D%22%23fff%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%2F%3E%3Cg%20clip-path%3D%22url(%23b)%22%20fill%3D%22%23000%22%3E%3Cpath%20d%3D%22M32%2024.2l7.4%205.4-2.8%208.7h-9.2l-2.8-8.7z%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2215.8%22%20r%3D%225.4%22%2F%3E%3Ccircle%20cx%3D%2247.4%22%20cy%3D%2227%22%20r%3D%225.4%22%2F%3E%3Ccircle%20cx%3D%2241.5%22%20cy%3D%2245.1%22%20r%3D%225.4%22%2F%3E%3Ccircle%20cx%3D%2222.5%22%20cy%3D%2245.1%22%20r%3D%225.4%22%2F%3E%3Ccircle%20cx%3D%2216.6%22%20cy%3D%2227%22%20r%3D%225.4%22%2F%3E%3Cpath%20d%3D%22M32%2024.2V19.5M39.4%2029.6l4.5-1.5M36.6%2038.3l2.8%203.8M27.4%2038.3l-2.8%203.8M24.6%2029.6l-4.5-1.5%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <meta name="theme-color" content="#000000">
-<meta name="description" content="Futebol visto de cima, direto no navegador. Crie uma sala online de 1x1 até 3x3 e chame os amigos pelo código.">
+<meta name="description" content="Futebol visto de cima, direto no navegador. Crie uma sala online de 1x1 até 5x5 e chame os amigos pelo código.">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
@@ -17,7 +16,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:url" content="{{SITE}}/">
 <meta property="og:title" content="Gol de Placa - Futebol Online com Amigos">
-<meta property="og:description" content="Futebol visto de cima, direto no navegador. Crie uma sala online de 1x1 até 3x3 e chame os amigos pelo código.">
+<meta property="og:description" content="Futebol visto de cima, direto no navegador. Crie uma sala online de 1x1 até 5x5 e chame os amigos pelo código.">
 <meta property="og:image" content="{{SITE}}/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -461,25 +460,53 @@ select option:checked{background:#a1fea0;color:#000}
   .btn,.tab,.segbar button,.icon-btn{min-height:44px}
   .field input,.field select{font-size:16px}
 }
-/* celular: não joga. O estádio do PC fica ao fundo e um aviso explica o motivo */
-#phoneGate{display:none}
-.phone #menu,.phone #audioBtn,.phone #volPanel,.phone #btnVol,.phone #touch,.phone #goal,.phone #board,.phone #tools,.phone #hint,.phone #hintMini,.phone #rotate{display:none!important}
-.phone #stage{animation:none!important;scale:1!important;transition:none}
-.phone #phoneGate{position:fixed;inset:0;z-index:80;display:grid;grid-template-rows:minmax(0,1fr);justify-items:center;overflow:auto;background:linear-gradient(180deg,rgba(0,0,0,.35) 0,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%);padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-.gate{width:min(440px,100%);height:100%;display:grid;grid-template-rows:auto 1fr;justify-items:center;gap:clamp(14px,3vh,22px);text-align:center}
-.gate-card{align-self:end}
-.gate-logo{word-spacing:.14em;display:flex;align-items:center;gap:.1em;margin:0;font:900 clamp(38px,12vw,56px)/.95 var(--head);letter-spacing:-.035em;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.6)}
-.gate-logo img{width:.74em;height:.74em}
-.gate-card{width:100%;display:grid;justify-items:center;gap:14px;padding:26px 22px 22px;border:1px solid var(--green);border-radius:var(--r);background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:var(--lift),inset 0 1px 0 rgba(255,255,255,.1)}
-.gate-card h2{margin:0;font:700 clamp(26px,8vw,32px)/1.08 var(--head);letter-spacing:-.02em;text-wrap:balance}
-.gate-card p{margin:0;max-width:34ch;font:400 16px/1.55 var(--ui);color:rgba(255,255,255,.9);text-wrap:pretty}
-.gate-card .chips{margin-top:2px}
-@media (orientation:landscape) and (max-height:520px){
-  #phoneGate{align-content:center;grid-template-rows:none}
-  .gate{height:auto;min-height:0;grid-template-rows:none;width:min(760px,100%);grid-template-columns:1fr 1.15fr;align-items:center;text-align:left;justify-items:start;gap:22px;margin-block:0}
-  .gate-card{justify-items:start;padding:18px 20px}
-  .gate-card .chips{justify-content:flex-start}
-}
+/* celular: toque sem zoom nem seleção, sem desfoque de fundo durante a partida (pesa em aparelho fraco) */
+html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body.touch #stage{touch-action:none}
+body.touch.playing{touch-action:none}
+body.touch.playing #board,body.touch.playing .b-row,body.touch.playing .b-sub,body.touch.playing .goal-who,body.touch.playing #stick,body.touch.playing #kickBtn,body.touch.playing #tools .icon-btn{-webkit-backdrop-filter:none;backdrop-filter:none}
+body.touch.playing .b-row,body.touch.playing .b-sub{background:rgba(0,0,0,.72)}
+body.touch.playing #stick,body.touch.playing #kickBtn{background:rgba(0,0,0,.5)}
+body.touch button,body.touch .seat,body.touch .seg label,body.touch .tab{-webkit-tap-highlight-color:transparent}
+#stick,#kickBtn{will-change:transform}
+#chatForm{display:flex;gap:6px;align-items:center}
+#chatForm input{flex:1;min-width:0}
+#chatSend,#chatClose{display:none;flex:none;background:rgba(0,0,0,.8)}
+body.touch #chatSend,body.touch #chatClose{display:grid}
+#chat.inline #chatClose{display:none!important}
+/* digitando: a barra ocupa o topo inteiro (cobre o placar só nesse instante) para o campo de texto ter largura de verdade */
+body.touch.playing #chat.open{width:auto;right:max(12px,env(safe-area-inset-right));z-index:30}
+body.touch.playing #chat.open #chatForm{padding:6px;border-radius:var(--pill);background:#000;border:1px solid var(--green)}
+body.touch.playing #chat.open #chatInput{border:0;background:transparent;outline:none}
+body.touch.playing #chat.open #chatForm:focus-within{box-shadow:0 0 0 2px var(--green)}
+#gmenu:not([hidden])~#chat,#pause:not([hidden])~#chat,#end:not([hidden])~#chat{visibility:hidden}
+body.touch #chatSend,body.touch #chatClose{width:40px;height:40px}
+body.touch.playing #chat.open li{font-size:13px}
+body.touch.playing #chat input{font-size:16px;padding:8px 14px;min-height:40px}
+#volPanel{max-height:calc(100dvh - 80px);overflow:auto}
+@media (max-height:520px){#volPanel{width:min(560px,calc(100vw - 24px));grid-template-columns:1fr 1fr;gap:8px 22px;padding:12px 18px}#volPanel h2,#volPanel .vol-mute{grid-column:1/-1}#volPanel h2{font-size:20px}}
+/* aviso de girar: tela cheia e opaca, sem deixar o jogo, o placar nem os controles aparecerem por trás */
+#rotate{z-index:100;background:radial-gradient(120% 80% at 50% 38%,#0f2a17 0,#050b07 60%,#000 100%)}
+@media (orientation:portrait){body.touch.playing #rotate{display:grid}body.touch.playing #stage,body.touch.playing #board,body.touch.playing #tools,body.touch.playing #chat,body.touch.playing #touch,body.touch.playing #goal,body.touch.playing #hint,body.touch.playing #hintMini{visibility:hidden}}
+/* botões de toque: menores, no alcance do polegar, com anel e marca clara de onde tocar */
+body.touch #stick,body.touch #kickBtn{width:clamp(104px,31vh,142px);border:2px solid rgba(161,254,160,.5);background:radial-gradient(circle at 50% 40%,rgba(161,254,160,.14),rgba(0,0,0,.5) 70%);box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 0 0 6px rgba(0,0,0,.18)}
+body.touch #stick{left:max(26px,calc(env(safe-area-inset-left) + 14px));bottom:max(24px,calc(env(safe-area-inset-bottom) + 12px))}
+body.touch #kickBtn{right:max(30px,calc(env(safe-area-inset-right) + 16px));bottom:max(30px,calc(env(safe-area-inset-bottom) + 18px));font-size:clamp(16px,4.6vh,20px);letter-spacing:.04em;text-transform:uppercase;font-weight:800}
+body.touch #stickKnob{width:44%;height:44%;background:radial-gradient(circle at 38% 34%,#d6ffd5,var(--green) 65%);box-shadow:0 3px 10px rgba(0,0,0,.45)}
+body.touch #kickBtn.on{background:radial-gradient(circle at 50% 40%,#d6ffd5,var(--green) 75%);color:#000;transform:scale(.93)}
+body.touch #tools{gap:10px}
+body.touch #tools .icon-btn,body.touch #audioBtn{width:46px;height:46px;background:rgba(0,0,0,.6)}
+#stickZone,#kickZone{position:absolute;pointer-events:auto;touch-action:none;-webkit-tap-highlight-color:transparent}
+#stickZone{left:0;top:22%;bottom:0;width:46%}
+#kickZone{right:0;top:38%;bottom:0;width:36%}
+#stick{transition:opacity .15s;opacity:.55;pointer-events:none}
+#stick.live{opacity:1}
+#kickBtn{opacity:.8}
+#kickBtn.on{opacity:1}
+/* chat durante a partida no celular: pequeno, no canto de cima, sem cobrir o campo nem os controles */
+body.touch.playing #chat{left:max(12px,env(safe-area-inset-left));right:auto;top:max(10px,env(safe-area-inset-top));bottom:auto;transform:none;width:min(260px,32vw);flex-direction:column-reverse}
+body.touch.playing #chat ul{max-height:84px;overflow:hidden}
+body.touch.playing #chat li{padding:2px 10px;font-size:12px;line-height:1.3}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
@@ -501,16 +528,6 @@ select option:checked{background:#a1fea0;color:#000}
 <body>
 <noscript><p style="margin:0;padding:24px;font:16px/1.5 system-ui,sans-serif;color:#fff;background:#000">O Gol de Placa precisa de JavaScript para funcionar. Ative o JavaScript no navegador e recarregue a página.</p></noscript>
 <canvas id="stage"></canvas>
-<main id="phoneGate" aria-labelledby="gateTitle">
-  <div class="gate">
-    <p class="gate-logo" aria-label="Gol de Placa"><img id="gateBall" alt="" width="56" height="56"><span>Gol de <span class="grad">Placa</span></span></p>
-    <div class="gate-card">
-      <h2 id="gateTitle">Este jogo pede um computador</h2>
-      <p>O Gol de Placa ainda não tem versão para celular: o futebol é jogado com o teclado. Abra o link no computador, escolha seu clube e chame os amigos pelo código da sala.</p>
-      <ul class="chips" aria-label="O que tem no jogo"><li>13 clubes e estádios</li><li>Salas de até 3x3</li><li>Entre por código</li></ul>
-    </div>
-  </div>
-</main>
 
 <header id="board" hidden aria-label="Placar">
   <div class="b-row">
@@ -553,7 +570,7 @@ select option:checked{background:#a1fea0;color:#000}
       <p class="lede">Futebol visto de cima, direto no navegador. Escolha um dos clubes do Brasil, monte uma sala online e chame os amigos pelo código.</p>
       <button class="btn primary cta" id="playNow" type="button" data-focus>Jogar<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <ul class="chips" aria-label="O que tem no jogo">
-        <li>13 Clubes e Estádios</li><li>Salas de até 3x3</li><li>Entre por Código</li>
+        <li>13 Clubes e Estádios</li><li>Salas de até 5x5</li><li>Entre por Código</li>
       </ul>
     </div>
   </section>
@@ -619,8 +636,8 @@ select option:checked{background:#a1fea0;color:#000}
         <label class="field"><span>Apelido</span><input id="hNick" type="text" maxlength="16" placeholder="Seu apelido"></label>
         <label class="field"><span>Nome da Sala</span><input id="hName" type="text" maxlength="30"></label>
         <label class="field"><span>Senha</span><input id="hPass" type="password" maxlength="20" autocomplete="new-password" placeholder="Opcional"></label>
-        <div class="field"><span>Formato</span><div class="seg" id="segSize"><label><input type="radio" name="hsize" value="1"><span>1x1</span></label><label><input type="radio" name="hsize" value="2"><span>2x2</span></label><label><input type="radio" name="hsize" value="3" checked><span>3x3</span></label></div></div>
-        <label class="field"><span>Máximo na Sala</span><select id="hMax"><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option><option>8</option><option>10</option></select></label>
+        <div class="field"><span>Formato</span><div class="seg" id="segSize"><label><input type="radio" name="hsize" value="1"><span>1x1</span></label><label><input type="radio" name="hsize" value="2"><span>2x2</span></label><label><input type="radio" name="hsize" value="3" checked><span>3x3</span></label><label><input type="radio" name="hsize" value="5"><span>5x5</span></label></div></div>
+        <label class="field"><span>Máximo na Sala</span><select id="hMax"><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6</option><option>8</option><option>10</option><option>12</option><option>16</option></select></label>
         <p class="dlg-note">O formato define quantos jogam por time; quem passar disso assiste. Jogam só as pessoas da sala. O anfitrião pode mudar tudo isso dentro da sala.</p>
       </form>
       <div class="room" id="room" hidden>
@@ -682,7 +699,9 @@ select option:checked{background:#a1fea0;color:#000}
 
 <div id="chat" hidden>
   <ul id="chatLog" aria-live="polite"></ul>
-  <form id="chatForm" hidden><input id="chatInput" type="text" maxlength="140" autocomplete="off" placeholder="Digite e aperte Enter" aria-label="Mensagem do chat"></form>
+  <form id="chatForm" hidden><input id="chatInput" type="text" maxlength="140" autocomplete="off" enterkeyhint="send" placeholder="Digite e aperte Enter" aria-label="Mensagem do chat">
+    <button class="icon-btn" id="chatSend" type="submit" aria-label="Enviar mensagem"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-3-7z"/></svg></button>
+    <button class="icon-btn" id="chatClose" type="button" aria-label="Fechar o chat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form>
 </div>
 
 <div id="touch" hidden>
@@ -812,25 +831,41 @@ function tileOf(kit, avoid) {
 }
 
 // ---------- Física (por frame, 60 Hz) ----------
-const FW = 370, FH = 170, GH = 64, GD = 40;
+// Campo: 1x1 e 2x2 usam o campo pequeno (o original); 3x3 e 5x5 usam campos maiores. FK e FKY escalam as medidas pensadas para o campo pequeno.
+const FIELDS = {0:{FW:370, FH:170, GH:64, GD:40, KO:75}, 3:{FW:480, FH:220, GH:76, GD:44, KO:84}, 5:{FW:620, FH:290, GH:92, GD:52, KO:92}};
+let FW = 370, FH = 170, GH = 64, GD = 40, KICKOFF_R = 75, FK = 1, FKY = 1, fieldKey = 0, WALLS = [], POSTS = [];
 const PLAYER = {r:15, im:0.5, damp:0.96, bc:0.5, acc:0.1, kacc:0.07, kickStrength:5};
 const BALL   = {r:10, im:1.35, damp:0.992, bc:0.5};
-const ROLE_SETS = {1:[2], 2:[1, 2], 3:[0, 1, 2]};                      // por formato: quais papéis (0 goleiro, 1 zagueiro, 2 atacante) cada time usa
-const SLOTS = {3:{gk:[FW - 30, 0], def:[210, 60], atk:[110, 0]}, 2:{def:[200, 0], atk:[105, 0]}, 1:{atk:[110, 0]}};
-const POST_R = 8, KICK_REACH = 10, KICKOFF_R = 75;                   // KICKOFF_R: círculo central
-
-const WALLS = [
-  [-FW,-FH, FW,-FH, 1], [-FW,FH, FW,FH, 1],
-  [-FW,-FH,-FW,-GH, 1], [-FW,GH,-FW,FH, 1],
-  [ FW,-FH, FW,-GH, 1], [ FW,GH, FW,FH, 1],
-  [-FW,-GH,-FW-GD,-GH, 0.2], [-FW-GD,-GH,-FW-GD,GH, 0.2], [-FW-GD,GH,-FW,GH, 0.2],
-  [ FW,-GH, FW+GD,-GH, 0.2], [ FW+GD,-GH, FW+GD,GH, 0.2], [ FW+GD,GH, FW,GH, 0.2],
-].map(([x1,y1,x2,y2,bc]) => ({x1,y1,x2,y2,bc}));
-const POSTS = [[-FW,-GH],[-FW,GH],[FW,-GH],[FW,GH]].map(([x,y]) => ({x,y,vx:0,vy:0,r:POST_R,im:0,bc:0.5}));
+// Papéis por posição na vaga: 0 goleiro, 1 zagueiro, 2 atacante (camisa 10), 3 zagueiro, 4 atacante.
+const ROLES = [['gk',1],['def',4],['atk',9],['def',3],['atk',7]];
+const ROLE_SETS = {1:[2], 2:[1, 2], 3:[0, 1, 2], 5:[0, 1, 2, 3, 4]};     // por formato: quais papéis cada time usa
+const SEAT_STRIDE = 5;                                                   // vagas por time na numeração da sala (time * 5 + papel)
+const SEAT_PREF = [2, 4, 1, 3, 0];                                       // ordem de preferência ao ocupar uma vaga
+const SLOT_BASE = {                                                       // posição inicial (x do próprio lado, y), medidas do campo pequeno
+  1:{2:[110, 0]},
+  2:{1:[200, 0], 2:[105, 0]},
+  3:{0:[null, 0], 1:[210, 60], 2:[110, 0]},
+  5:{0:[null, 0], 1:[215, 88], 2:[118, 56], 3:[215, -88], 4:[118, -56]},
+};
+const slotOf = (size, ri) => { const b = SLOT_BASE[size][ri]; return [b[0] === null ? FW - 30 : b[0] * FK, b[1] * FKY]; };
+const POST_R = 8, KICK_REACH = 10;
+function setField(size) {
+  const key = size >= 5 ? 5 : size >= 3 ? 3 : 0, f = FIELDS[key];
+  fieldKey = key; FW = f.FW; FH = f.FH; GH = f.GH; GD = f.GD; KICKOFF_R = f.KO; FK = FW / 370; FKY = FH / 170;
+  WALLS = [
+    [-FW,-FH, FW,-FH, 1], [-FW,FH, FW,FH, 1],
+    [-FW,-FH,-FW,-GH, 1], [-FW,GH,-FW,FH, 1],
+    [ FW,-FH, FW,-GH, 1], [ FW,GH, FW,FH, 1],
+    [-FW,-GH,-FW-GD,-GH, 0.2], [-FW-GD,-GH,-FW-GD,GH, 0.2], [-FW-GD,GH,-FW,GH, 0.2],
+    [ FW,-GH, FW+GD,-GH, 0.2], [ FW+GD,-GH, FW+GD,GH, 0.2], [ FW+GD,GH, FW,GH, 0.2],
+  ].map(([x1,y1,x2,y2,bc]) => ({x1,y1,x2,y2,bc}));
+  POSTS = [[-FW,-GH],[-FW,GH],[FW,-GH],[FW,GH]].map(([x,y]) => ({x,y,vx:0,vy:0,r:POST_R,im:0,bc:0.5}));
+}
+setField(0);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 const $ = id => document.getElementById(id);
-const cv = $('stage'), ctx = cv.getContext('2d');
+const cv = $('stage'), ctx = cv.getContext('2d', {alpha:false});
 const keys = new Set();
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let g = null;
@@ -840,15 +875,15 @@ function disc(x, y, o) { return {x, y, vx:0, vy:0, r:o.r, im:o.im, damp:o.damp, 
 // net: undefined (só o fundo do menu), 'host' (roda a simulação, o visitante é o camisa 10 do outro time) ou 'guest' (só desenha e envia teclas).
 function newGame(homeIdx, awayIdx, duration, skill, demo, net, who, venue, stIdx) {
   const kits = pickKits(TEAMS[homeIdx], TEAMS[awayIdx]);
-  const roles = [['gk',1],['def',4],['atk',9]];
   const size = who && who.size ? who.size : 3, botsOn = !who || who.bots !== 0;
+  const prevField = fieldKey; setField(!demo && who ? size : 0); if (fieldKey !== prevField) layout();                                      // 3x3 e 5x5: campo maior; 1x1, 2x2 e o fundo do menu: campo original
   const humanSlots = who ? new Set(Object.keys(who.nicks || {}).map(Number)) : null;
   const players = [];
   for (let t = 0; t < 2; t++) ROLE_SETS[size].forEach(r => {
-    const [role, num] = roles[r], idx = t * 3 + r;                       // idx: vaga da sala (time*3 + papel), igual em todos os computadores
+    const [role, num] = ROLES[r], idx = t * SEAT_STRIDE + r;              // idx: vaga da sala (time*5 + papel), igual em todos os computadores
     if (who && !botsOn && !humanSlots.has(idx)) return;                  // sem bots: só joga quem é gente
     const p = disc(0, 0, PLAYER), atk = role === 'atk';
-    Object.assign(p, {team:t, role, num: atk ? 10 : num, slot: idx, nick: (who && who.nicks && who.nicks[idx]) || '',
+    Object.assign(p, {team:t, role, num: r === 2 ? 10 : num, ri: r, slot: idx, nick: (who && who.nicks && who.nicks[idx]) || '',
       human: !demo && (net ? idx === who.mine : idx === 2),
       remote: !demo && !!who && who.remote.includes(idx),
       dx:0, dy:0, kick:false, canKick:true, flash:0});
@@ -863,10 +898,9 @@ function newGame(homeIdx, awayIdx, duration, skill, demo, net, who, venue, stIdx
 }
 
 function resetPositions() {
-  const slots = SLOTS[g.size || 3];
   g.players.forEach(p => {
     if (p.gone) return;
-    const s = slots[p.role], sign = p.team === 0 ? -1 : 1;
+    const s = slotOf(g.size || 3, p.ri), sign = p.team === 0 ? -1 : 1;
     p.x = s[0] * sign; p.y = s[1] * (p.team === 0 ? 1 : -1);
     p.vx = p.vy = 0; p.kick = false; p.canKick = true; p.plan = null;
   });
@@ -943,7 +977,7 @@ function choosePlan(p, opp) {
   const pressed = opps.some(o => Math.hypot(o.x - p.x, o.y - p.y) < 62);
   const ready = now + Math.max(2, Math.round((8 + (Math.random() * 10 | 0)) / skill));       // reação: quanto mais difícil, mais cedo o bot decide
 
-  if (p.role !== 'gk' && Math.hypot(opp * FW - b.x, b.y) < Math.min(300 + 70 * skill, 460) && Math.random() < 0.7 + 0.3 * skill) {
+  if (p.role !== 'gk' && Math.hypot(opp * FW - b.x, b.y) < Math.min(300 + 70 * skill, 460) * FK && Math.random() < 0.7 + 0.3 * skill) {
     const gk = opps.find(o => o.role === 'gk');
     let ay = null, far = -1;                                                  // mira o canto livre mais longe do goleiro
     for (const f of [-0.8, -0.5, -0.2, 0.2, 0.5, 0.8]) {
@@ -956,7 +990,7 @@ function choosePlan(p, opp) {
   let best = null, bestScore = -9;
   mates.forEach(m => {
     const d = Math.hypot(m.x - b.x, m.y - b.y);
-    if (d < 70 || d > 330) return;
+    if (d < 70 || d > 330 * FK) return;
     const lx = clamp(m.x + m.vx * 22, -FW + 25, FW - 25), ly = clamp(m.y + m.vy * 22, -FH + 25, FH - 25);
     const clear = laneClear(b.x, b.y, lx, ly, p.team, 28, false);
     const progress = (m.x - p.x) * opp / 220;
@@ -982,7 +1016,7 @@ function think(p, chasers) {
   const own = p.team === 0 ? -1 : 1, opp = -own;
   const b = g.ball, dball = Math.hypot(b.x - p.x, b.y - p.y), spd = Math.hypot(b.vx, b.vy);
   const poss = hasBall(p.team), loose = !g.touch || g.tick - g.touch.t > 100;
-  let tx = p.x, ty = p.y, wantKick = false, soft = 1;
+  let tx = p.x, ty = p.y, wantKick = false, soft = 1, lane = 0;
   p.kickScale = 1;
 
   const runTo = () => {                                                       // intercepta: o primeiro ponto da trajetória da bola (com atrito) que dá tempo de alcançar
@@ -1042,7 +1076,7 @@ function think(p, chasers) {
   if (g.still > 240 && g.nearest === p) { tx = b.x; ty = b.y; wantKick = dball < KICK_RANGE; }   // desempate: bola parada há 4 s
   else if (g.pass && g.pass.to === p) { runTo(); soft = clamp(dball / 55, 0.3, 1); }          // domina o passe
   else if (p.role === 'gk') {
-    if (Math.abs(b.x - own * FW) < 140 && Math.abs(b.y) < 110) {
+    if (Math.abs(b.x - own * FW) < 140 * FK && Math.abs(b.y) < 110 * FKY) {
       if (dball > 95) runTo();
       else if (poss || loose) carrier();
       else { runTo(); wantKick = dball < KICK_RANGE; }
@@ -1059,11 +1093,12 @@ function think(p, chasers) {
     if (dball > 95 && !poss) runTo();
     else if (poss || (loose && g.nearest === p)) carrier();
     else {                                      // marca: acompanha e dá o bote de tempos em tempos
-      if ((g.tick + p.num * 17) % 90 < 20 || Math.abs(b.x - own * FW) < 230) runTo(); else shadow();
-      wantKick = dball < KICK_RANGE && Math.abs(b.x - own * FW) < 230 && (b.x - p.x) * opp > 0;
+      if ((g.tick + p.num * 17) % 90 < 20 || Math.abs(b.x - own * FW) < 230 * FK) runTo(); else shadow();
+      wantKick = dball < KICK_RANGE && Math.abs(b.x - own * FW) < 230 * FK && (b.x - p.x) * opp > 0;
     }
   } else {
     p.plan = null;
+    if (g.size === 5) lane = (p.ri === 1 || p.ri === 2 ? 1 : -1) * FH * 0.32;     // 5x5: dois zagueiros e dois atacantes, cada um cobre um corredor
     if (poss) {          // oferece linha de passe
       if (p.role === 'atk') {                                    // procura o espaço mais livre à frente da bola, sem trocar de ideia a cada instante
         if (!p.spot || p.spot.until < g.tick) {
@@ -1085,6 +1120,7 @@ function think(p, chasers) {
     }
   }
 
+  if (lane) ty = clamp(ty + lane, -FH + 25, FH - 25);
   const dx = tx - p.x, dy = ty - p.y, dist = Math.hypot(dx, dy);
   const power = clamp(dist / 24, 0, 1) * Math.min(g.skill, 1) * soft;                    // acima de 1 não corre mais que um jogador
   p.dx = dist > 1 ? dx / dist * power : 0; p.dy = dist > 1 ? dy / dist * power : 0;
@@ -1192,7 +1228,7 @@ function goal(team) {
   g.koTeam = 1 - team;                                                  // quem sofreu o gol cobra a saída
   const h = g.hit, sc = h && h.p, own = !!sc && sc.team !== team, pv = g.prevHit, pn = p => p.nick || '#' + p.num;
   const ast = sc && !own && pv && pv.p !== sc && pv.team === team && g.tick - pv.t < 360 ? pn(pv.p) : '';          // passe do companheiro nos últimos 6 s
-  const gc = !!sc && !own && Math.hypot((team === 0 ? FW : -FW) - h.x, h.y) >= 380;                                 // golaço: chute de longe, do meio-campo para trás
+  const gc = !!sc && !own && Math.hypot((team === 0 ? FW : -FW) - h.x, h.y) >= 380 * FK;                                 // golaço: chute de longe, do meio-campo para trás
   const info = {who: sc ? pn(sc) : '', ast, gc, own};
   goalFx(team, info);
   netSend({t:'goal', team, who:info.who, ast, gc, own});
@@ -1259,22 +1295,20 @@ const L = {W:0, H:0, dpr:1, s:1, cx:0, cy:0, rot:false, RW:0};
 let scene = null, sceneKey = '';
 
 function layout() {
+  if (touchMode && document.body.classList.contains('playing') && document.activeElement === $('chatInput')) return;     // o teclado do celular abre e fecha: não refaz o estádio enquanto digita
   const vv = window.visualViewport;
   const RW = Math.max(240, Math.round(vv ? vv.width : innerWidth)), RH = Math.max(240, Math.round(vv ? vv.height : innerHeight));
   // nitidez: usa a densidade real da tela (celulares têm 3x), com teto de pixels para não pesar
-  let dpr = Math.min(window.devicePixelRatio || 1, 3);
-  const maxPx = 5.5e6; if (RW * RH * dpr * dpr > maxPx) dpr = Math.max(1, Math.sqrt(maxPx / (RW * RH)));
+  const weak = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3;      // aparelho fraco: teto de 2x, o resto usa até 3x
+  let dpr = Math.min(window.devicePixelRatio || 1, weak ? 2 : 3);
+  const maxPx = weak ? 3.2e6 : 5.5e6; if (RW * RH * dpr * dpr > maxPx) dpr = Math.max(1, Math.sqrt(maxPx / (RW * RH)));
   cv.width = Math.round(RW * dpr); cv.height = Math.round(RH * dpr);
-  // aviso do celular em pé: o estádio é montado deitado e girado 90°, assim o campo e a arquibancada preenchem a tela alta
-  const rot = document.documentElement.classList.contains('phone') && RH > RW;
-  const W = rot ? RH : RW, H = rot ? RW : RH;
-  L.W = W; L.H = H; L.dpr = dpr; L.rot = rot; L.RW = RW;
+  const W = RW, H = RH;
+  L.W = W; L.H = H; L.dpr = dpr; L.rot = false; L.RW = RW;
   const short = H < 520 || W < 700;
   L.s = short ? Math.min(W * 0.9 / (2 * (FW + GD)), H * 0.8 / (2 * FH)) : Math.min(W * 0.66 / (2 * (FW + GD)), H * 0.54 / (2 * FH));
   L.cx = W / 2; L.cy = H * (short ? 0.53 : 0.54);
-  if (rot) { L.s = Math.min(W * 0.52 / (2 * (FW + GD)), H * 0.64 / (2 * FH)); L.cx = W * 0.4; }      // campo inteiro à vista, acima do card
-  sceneKey = '';
-  if (document.documentElement.classList.contains('phone')) requestAnimationFrame(draw);     // celular não tem laço de animação: redesenha o fundo depois de cada ajuste
+  sceneKey = ''; spriteCache.clear();
 }
 
 // neutral: a abertura mostra a torcida nas cores do jogo (verde e branco), sem favorecer clube nenhum.
@@ -1508,7 +1542,7 @@ function spawnConfetti(team) {
 
 // ---------- Desenho dinâmico ----------
 const TAU = Math.PI * 2;
-function drawPlayer(p, kit) {
+function paintPlayer(ctx, p, kit) {
   const r = p.r;
   ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 9; ctx.shadowOffsetY = 3.5;
   ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, TAU); ctx.fillStyle = '#000'; ctx.fill(); ctx.restore();
@@ -1528,6 +1562,28 @@ function drawPlayer(p, kit) {
     ctx.strokeText(p.nick, p.x, p.y + r + 12); ctx.fillText(p.nick, p.x, p.y + r + 12);
   }
 }
+// Cada jogador vira um sprite pré-desenhado na resolução real da tela (sombra, degradê e texto são caros no celular):
+// por quadro sobra só um drawImage por jogador, alinhado aos pixels do aparelho, então a imagem fica nítida e leve.
+const spriteCache = new Map(), sprMeasure = document.createElement('canvas').getContext('2d');
+function playerSprite(p, kit) {
+  const hot = (p.kick || p.flash) ? 1 : 0, ring = p.human ? 1 : p.remote ? 2 : 0;
+  const key = kit.cols.join('') + kit.pat + kit.txt + '|' + p.num + '|' + (p.nick || '') + '|' + hot + ring;
+  let e = spriteCache.get(key); if (e) return e;
+  if (spriteCache.size > 160) spriteCache.clear();
+  const r = p.r, sc = Math.max(1, L.s * L.dpr);
+  let tw = 0; if (p.nick) { sprMeasure.font = '500 11px Outfit, system-ui, sans-serif'; tw = sprMeasure.measureText(p.nick).width + 10; }
+  const half = Math.max(r + 14, tw / 2), top = r + 14, bot = r + (p.nick ? 22 : 14);
+  const cw = Math.ceil(2 * half * sc), ch = Math.ceil((top + bot) * sc);
+  const cvs = document.createElement('canvas'); cvs.width = cw; cvs.height = ch;
+  const c = cvs.getContext('2d'); c.scale(sc, sc); c.translate(half, top);
+  paintPlayer(c, {x:0, y:0, r, num:p.num, nick:p.nick, kick:hot, flash:0, human:ring === 1, remote:ring === 2}, kit);
+  e = {cvs, ox:half, oy:top, w:cw / sc, h:ch / sc}; spriteCache.set(key, e); return e;
+}
+function drawPlayer(p, kit) {
+  const e = playerSprite(p, kit), k = Math.max(1, L.s * L.dpr);
+  const x = Math.round(p.x * k) / k, y = Math.round(p.y * k) / k;
+  ctx.drawImage(e.cvs, x - e.ox, y - e.oy, e.w, e.h);
+}
 
 function pentagon(c, cx, cy, R, rot) {
   c.beginPath();
@@ -1539,8 +1595,8 @@ function drawBall(b) {
   const r = b.r;
   if (b.lx !== undefined) { const dx = b.x - b.lx, dy = b.y - b.ly; b.rot = (b.rot || 0) + Math.hypot(dx, dy) / r * (dx >= 0 ? 1 : -1) * 0.9; }
   b.lx = b.x; b.ly = b.y;
-  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3.5;
-  ctx.beginPath(); ctx.arc(b.x, b.y, r, 0, TAU); ctx.fillStyle = '#fff'; ctx.fill(); ctx.restore();
+  ctx.beginPath(); ctx.arc(b.x, b.y + 3.4, r + 1, 0, TAU); ctx.fillStyle = 'rgba(0,0,0,.34)'; ctx.fill();          // sombra barata: sem shadowBlur
+  ctx.beginPath(); ctx.arc(b.x, b.y, r, 0, TAU); ctx.fillStyle = '#fff'; ctx.fill();
   ctx.save(); ctx.translate(b.x, b.y); ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.clip();
   const base = ctx.createRadialGradient(-r * 0.35, -r * 0.4, r * 0.1, 0, 0, r);
   base.addColorStop(0, '#ffffff'); base.addColorStop(0.65, '#eceff1'); base.addColorStop(1, '#a9b2b9');
@@ -1576,7 +1632,7 @@ function drawKickoff() {
 function draw() {
   const venue = g ? g.venue : sel[ui.home], stIdx = g ? g.stIdx : ui.st;
   const neutral = (!g || g.demo) && (ui.step === 'splash' || !ui.net);     // criando ou entrando numa sala ainda não há mandante: fundo neutro
-  const key = venue + '/' + stIdx + '|' + L.W + 'x' + L.H + '|' + L.dpr + '|' + (neutral ? 'n' : 'c');
+  const key = venue + '/' + stIdx + '|' + L.W + 'x' + L.H + '|' + L.dpr + '|' + fieldKey + '|' + (neutral ? 'n' : 'c');
   if (key !== sceneKey) { scene = buildScene(venue, neutral, stIdx); sceneKey = key; }
   if (L.rot) ctx.setTransform(0, 1, -1, 0, L.RW * L.dpr, 0); else ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.drawImage(scene, 0, 0);
@@ -1632,7 +1688,6 @@ const audio = (() => {
     } catch (e) {}
   };
   const ensure = () => {
-    if (document.documentElement.classList.contains('phone')) return false;          // celular: tudo sem som
     if (!ctx) {
       const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
       try { ctx = new AC(); } catch (e) { return false; }
@@ -1802,6 +1857,10 @@ function prefillHost() {
   const nick = store.get('nick', '');
   $('hNick').value = nick; $('hName').value = nick ? 'Sala de ' + nick : ''; $('hPass').value = '';
 }
+document.querySelectorAll('input[name=hsize]').forEach(r => r.addEventListener('change', () => {            // o máximo da sala acompanha o formato: 5x5 pede pelo menos 10 vagas
+  const need = +document.querySelector('input[name=hsize]:checked').value * 2, sel2 = $('hMax');
+  const opt = [...sel2.options].find(o => +o.value >= need); if (opt && +sel2.value < need) { sel2.value = opt.value; sel2.dispatchEvent(new Event('change', {bubbles:true})); }
+}));
 $('hNick').oninput = () => { if (!$('hName').value || /^Sala de/.test($('hName').value)) $('hName').value = 'Sala de ' + $('hNick').value.trim(); };
 function submitHost() {
   const nick = cleanNick($('hNick').value); store.set('nick', nick);
@@ -1871,6 +1930,8 @@ function openChat() {
   if (!ui.net || chatInMenu()) return;
   $('chat').classList.add('open'); $('chatForm').hidden = false; keys.clear(); $('chatInput').focus();
 }
+$('chatClose').onclick = () => closeChat();
+$('chatInput').addEventListener('blur', () => setTimeout(layout, 120));
 function closeChat() {
   if (chatInMenu()) return;
   $('chatInput').blur(); $('chatInput').value = ''; $('chatForm').hidden = true; $('chat').classList.remove('open');
@@ -1939,8 +2000,8 @@ const peerCtor = () => window.Peer || (window.peerjs && window.peerjs.Peer);
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const roomId = c => 'golaco-' + c.toLowerCase();
 const r1 = v => Math.round(v * 10) / 10;
-const seatClub = s => s < 3 ? 0 : 1;
-const gameIdx = (seat, flip) => (flip ? 1 - seatClub(seat) : seatClub(seat)) * 3 + seat % 3;   // índice em g.players
+const seatClub = s => s < SEAT_STRIDE ? 0 : 1;
+const gameIdx = (seat, flip) => (flip ? 1 - seatClub(seat) : seatClub(seat)) * SEAT_STRIDE + seat % SEAT_STRIDE;   // índice em g.players
 function newCode() { let s = ''; for (let i = 0; i < 5; i++) s += CODE_CHARS[Math.random() * CODE_CHARS.length | 0]; return s; }
 function netSend(m) {
   const n = ui.net; if (!n) return;
@@ -1949,8 +2010,8 @@ function netSend(m) {
 }
 
 const myMember = n => n.lob && n.lob.members.find(m => m.id === n.id);
-const seatsOf = (club, size) => [2, 1, 0].filter(r => ROLE_SETS[size || 3].includes(r)).map(r => club * 3 + r);     // vagas do clube no formato, da preferida à última
-const validSeat = (seat, size) => seat === -1 || (seat >= 0 && seat <= 5 && ROLE_SETS[size || 3].includes(seat % 3));
+const seatsOf = (club, size) => SEAT_PREF.filter(r => ROLE_SETS[size || 3].includes(r)).map(r => club * SEAT_STRIDE + r);     // vagas do clube no formato, da preferida à última
+const validSeat = (seat, size) => seat === -1 || (seat >= 0 && seat < SEAT_STRIDE * 2 && ROLE_SETS[size || 3].includes(seat % SEAT_STRIDE));
 function normalizeSeats(n) {                                  // formato mudou: quem ficou numa vaga que não existe mais vai para outra do time, ou assiste
   const size = n.size, all = membersOf(n), taken = new Set(all.filter(m => m.seat >= 0 && validSeat(m.seat, size)).map(m => m.seat));
   all.forEach(m => {
@@ -2029,7 +2090,7 @@ function joinClub(club) {                                     // "Entrar neste t
   const s = seatsOf(club, n.lob.size).find(x => !n.lob.members.some(m => m.seat === x));
   if (s !== undefined) takeSeat(s);
 }
-function setCfg(key, val) {                                   // só o anfitrião: formato (1x1, 2x2, 3x3) e bots; vale para todos
+function setCfg(key, val) {                                   // só o anfitrião: formato (1x1, 2x2, 3x3, 5x5) e bots; vale para todos
   const n = ui.net; if (!n || (g && g.net)) return;
   if (n.role !== 'host') { if (guestStaff()) netSend({t:'cfg', key, val}); return; }
   if (key === 'dur') { const el = document.querySelector('input[name=' + key + '][value="' + val + '"]'); if (!el || el.checked) return; el.checked = true; renderSummary(); }
@@ -2126,7 +2187,7 @@ function renderRoom() {
     });
     f.appendChild(bar); cfg.appendChild(f);
   };
-  group('Formato', 'size', [[1, '1x1'], [2, '2x2'], [3, '3x3']], lob.size);
+  group('Formato', 'size', [[1, '1x1'], [2, '2x2'], [3, '3x3'], [5, '5x5']], lob.size);
   group('Mandante', 'home', [[0, TEAMS[lob.clubs[0]].name], [1, TEAMS[lob.clubs[1]].name]], ui.home);       // o mandante dá o nome à torcida; o visitante é o outro
   const sf = document.createElement('label'); sf.className = 'cfg';
   const sl = document.createElement('span'); sl.textContent = 'Estádio'; sf.appendChild(sl);
@@ -2383,7 +2444,16 @@ function sendInput(now) {
 
 // ---------- Início e fim de partida ----------
 const touchMode = matchMedia('(pointer:coarse)').matches || (navigator.maxTouchPoints > 1 && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent));
-if (touchMode) document.body.classList.add('touch');
+if (touchMode) { document.body.classList.add('touch'); $('chatInput').placeholder = 'Escreva e toque em enviar'; }
+// Celular: a tela não apaga no meio da partida.
+let wakeLock = null;
+async function keepAwake(on) {
+  try {
+    if (!on) { if (wakeLock) { await wakeLock.release(); wakeLock = null; } return; }
+    if ('wakeLock' in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); }
+  } catch (e) { wakeLock = null; }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && document.body.classList.contains('playing')) keepAwake(true); });
 // Comandos de baixo: ficam na tela; a tecla C os esconde e mostra.
 function hintShow() { clearTimeout(hintShow.t); $('hint').classList.remove('fade'); $('hintMini').hidden = true; }
 function hintHide() { clearTimeout(hintShow.t); $('hint').classList.add('fade'); $('hintMini').hidden = !document.body.classList.contains('playing'); }   // oculta: sobra só um lembrete discreto para mostrar de novo
@@ -2394,24 +2464,38 @@ function showHud(on) {
   $('hintChat').hidden = !ui.net;                               // chat só online
   if (on) hintShow(); else { hintHide(); $('hintMini').hidden = true; }
   $('touch').hidden = !(on && touchMode); document.body.classList.toggle('playing', on);
-  touchIn.dx = touchIn.dy = 0; touchIn.k = false; $('stickKnob').style.transform = ''; $('kickBtn').classList.remove('on');
+  keepAwake(on);
+  touchIn.dx = touchIn.dy = 0; touchIn.k = false; $('stickKnob').style.transform = ''; $('kickBtn').classList.remove('on'); $('stick').style.left = $('stick').style.top = $('stick').style.bottom = ''; $('stick').classList.remove('live');
 }
 // Controles de toque: direcional analógico à esquerda, chute à direita; cada um segue o seu dedo (multitoque).
 (() => {
-  const stick = $('stick'), knob = $('stickKnob'), kick = $('kickBtn'); let sid = -1, kid = -1;
+  const stick = $('stick'), knob = $('stickKnob'), kick = $('kickBtn'), tc = $('touch'); let sid = -1, kid = -1;
+  // Zonas de toque grandes: o polegar esquerdo pode tocar em qualquer ponto da metade esquerda (o direcional aparece ali, flutuante);
+  // o direito chuta em qualquer ponto da parte de baixo da direita. O botão e o círculo continuam como referência visual.
+  const zl = document.createElement('div'), zr = document.createElement('div'); zl.id = 'stickZone'; zr.id = 'kickZone';
+  tc.insertBefore(zr, tc.firstChild); tc.insertBefore(zl, tc.firstChild);
+  const home = () => { stick.style.left = stick.style.top = stick.style.bottom = ''; stick.classList.remove('live'); };
+  const place = e => {                                          // centraliza o direcional no dedo, sem sair da tela
+    const R = stick.offsetWidth / 2, m = 8;
+    const x = clamp(e.clientX, R + m, innerWidth - R - m), y = clamp(e.clientY, R + m + 40, innerHeight - R - m);
+    stick.style.left = (x - R) + 'px'; stick.style.top = (y - R) + 'px'; stick.style.bottom = 'auto'; stick.classList.add('live');
+  };
   const move = e => {
     const r = stick.getBoundingClientRect(), R = r.width / 2; let x = (e.clientX - r.left - R) / R, y = (e.clientY - r.top - R) / R;
     const m = Math.hypot(x, y); if (m > 1) { x /= m; y /= m; }
     knob.style.transform = 'translate(' + (x * R * 0.55).toFixed(1) + 'px,' + (y * R * 0.55).toFixed(1) + 'px)';
     touchIn.dx = m < 0.18 ? 0 : x; touchIn.dy = m < 0.18 ? 0 : y;
   };
-  stick.addEventListener('pointerdown', e => { sid = e.pointerId; try { stick.setPointerCapture(sid); } catch (x) {} move(e); e.preventDefault(); });
-  stick.addEventListener('pointermove', e => { if (e.pointerId === sid) move(e); });
-  const endS = e => { if (e.pointerId !== sid) return; sid = -1; touchIn.dx = touchIn.dy = 0; knob.style.transform = ''; };
-  stick.addEventListener('pointerup', endS); stick.addEventListener('pointercancel', endS);
-  kick.addEventListener('pointerdown', e => { kid = e.pointerId; try { kick.setPointerCapture(kid); } catch (x) {} touchIn.k = true; kick.classList.add('on'); e.preventDefault(); });
+  const downS = e => { if ($('chat').classList.contains('open') && !chatInMenu()) { closeChat(); e.preventDefault(); return; } if (sid !== -1) return; sid = e.pointerId; try { zl.setPointerCapture(sid); } catch (x) {} place(e); move(e); e.preventDefault(); };
+  zl.addEventListener('pointerdown', downS);
+  zl.addEventListener('pointermove', e => { if (e.pointerId === sid) { move(e); e.preventDefault(); } });
+  const endS = e => { if (e.pointerId !== sid) return; sid = -1; touchIn.dx = touchIn.dy = 0; knob.style.transform = ''; home(); };
+  zl.addEventListener('pointerup', endS); zl.addEventListener('pointercancel', endS); zl.addEventListener('lostpointercapture', endS);
+  const downK = e => { if ($('chat').classList.contains('open') && !chatInMenu()) { closeChat(); e.preventDefault(); return; } if (kid !== -1) return; kid = e.pointerId; try { zr.setPointerCapture(kid); } catch (x) {} touchIn.k = true; kick.classList.add('on'); try { navigator.vibrate && navigator.vibrate(8); } catch (x) {} e.preventDefault(); };
   const endK = e => { if (e.pointerId !== kid) return; kid = -1; touchIn.k = false; kick.classList.remove('on'); };
-  kick.addEventListener('pointerup', endK); kick.addEventListener('pointercancel', endK);
+  zr.addEventListener('pointerdown', downK); zr.addEventListener('pointerup', endK); zr.addEventListener('pointercancel', endK); zr.addEventListener('lostpointercapture', endK);
+  kick.addEventListener('pointerdown', downK); kick.addEventListener('pointerup', endK); kick.addEventListener('pointercancel', endK);
+  tc.addEventListener('contextmenu', e => e.preventDefault());
   $('btnChat').onclick = () => openChat();
 })();
 function beginMatch(net, h, a, dur, skill, who) {
@@ -2581,7 +2665,7 @@ if (window.visualViewport) visualViewport.addEventListener('resize', layout);
 
 let last = performance.now(), acc = 0;
 function frame(now) {
-  acc += Math.min(now - last, 100); last = now;
+  acc += Math.min(now - last, 50); last = now;                    // no máximo 3 passos por quadro: aparelho lento perde tempo de jogo em vez de travar
   while (acc >= 1000 / 60) {
     if (g && !g.demo) { if (g.net === 'guest') guestStep(); else { step(); if (g.net === 'host' && !g.paused) hostSend(); } }
     acc -= 1000 / 60;
@@ -2591,24 +2675,16 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
-// ---------- Celular não joga: aviso no lugar do menu ----------
 (() => {                                                    // campo de estrelas do menu
   const dots = [];
   for (let i = 0; i < 120; i++) dots.push((Math.random() * 100).toFixed(2) + 'vw ' + (Math.random() * 100).toFixed(2) + 'vh ' + (Math.random() < 0.18 ? '1px' : '0') + ' rgba(255,255,255,' + (0.15 + Math.random() * 0.5).toFixed(2) + ')');
   $('stars').style.boxShadow = dots.join(',');
 })();
-if (document.documentElement.classList.contains('phone')) {
-  $('gateBall').src = document.querySelector('.brand').src;       // celular: só o aviso sobre o estádio, sem partida e sem áudio
-  const paint = () => { layout(); draw(); };
-  paint(); addEventListener('resize', paint);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(paint);
-} else {
   audio.load(); syncVol(); layout(); prefillHost(); render(); startDemo();
   $('splash').classList.add('entering'); setTimeout(() => $('splash').classList.remove('entering'), 1500);
   $('playNow').focus({preventScroll:true});
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { sceneKey = ''; });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { sceneKey = ''; spriteCache.clear(); });
   requestAnimationFrame(frame);
-}
 })();
 </script>
 </body>
