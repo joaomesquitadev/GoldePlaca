@@ -68,3 +68,12 @@ for (const phone of PHONES) {
     });
   });
 }
+
+test('menu com o celular deitado: um aviso só, pedindo para ficar em pé', async ({ browser }) => {
+  const { page } = await openPhone(browser, { phone: 'Pixel 7', landscape: true });
+  const alert = page.getByRole('alert').filter({ hasText: 'Gire o Celular' });
+  await expect(alert).toBeVisible();
+  await expect(alert.getByText('O menu e a sala ficam com o celular em pé.')).toBeVisible();
+  await expect(alert.getByText('A partida é jogada com a tela deitada.')).toBeHidden();
+  await expect(page.getByRole('alert').filter({ visible: true })).toHaveCount(1);
+});
