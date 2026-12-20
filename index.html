@@ -551,6 +551,13 @@ body.touch.playing{-webkit-user-select:none;user-select:none;-webkit-touch-callo
 body.touch #hint,body.touch #hintMini,body.touch .keys2{display:none!important}
 body.touch button,body.touch .seat,body.touch .seg label,body.touch .tab{-webkit-tap-highlight-color:transparent}
 body.touch .brand{display:none!important}
+/* Partida rodando: o campo muda a cada quadro, e um desfoque de vidro (backdrop-filter) por cima dele é refeito também a cada quadro.
+   Em celular isso derrubava a taxa de quadros. Durante o jogo os painéis sobre o campo ficam só translúcidos, um pouco mais escuros. */
+body.playing :is(#board,#board *,#tools,#tools *,#stick,#kickBtn,#chat,#chat *,#hint,#hint *,#hintMini,#goal,#goal *){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body.playing :is(#tools .icon-btn){background-color:rgba(8,12,15,.82)}
+/* teclado aberto nos menus: tela visível pequena, sobra espaço só para o formulário */
+body.touch.kb #menu .logo,body.touch.kb #menu .hero2 h1,body.touch.kb #audioBtn,body.touch.kb #volPanel{display:none!important}
+body.touch.kb #menu{padding-top:max(8px,env(safe-area-inset-top))}
 body.touch #chatSend,body.touch #chatClose{display:grid}
 body.touch.playing #board,body.touch.playing .b-row,body.touch.playing .b-sub,body.touch.playing .goal-who,body.touch.playing #stick,body.touch.playing #kickBtn,body.touch.playing #tools .icon-btn{-webkit-backdrop-filter:none;backdrop-filter:none}
 body.touch.playing .b-row,body.touch.playing .b-sub{background:rgba(5,8,10,.78)}
@@ -572,22 +579,19 @@ body.touch.playing #chat.open #chatForm:focus-within{box-shadow:var(--ring)}
 body.touch.playing #chat.open li{font-size:13px}
 body.touch.playing #chat input{font-size:16px;padding:8px 14px}
 
-#rotate,#rotateMenu{display:none;place-items:center;align-content:center;gap:14px;text-align:center;padding:28px;z-index:100;background:radial-gradient(120% 80% at 50% 38%,#0c2418 0,#05090a 60%,#000 100%)}
-#rotate svg,#rotateMenu svg{width:84px;height:84px;fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;animation:turn 2.4s var(--ease) infinite}
+#rotate{display:none;place-items:center;align-content:center;gap:14px;text-align:center;padding:28px;z-index:100;background:radial-gradient(120% 80% at 50% 38%,#0c2418 0,#05090a 60%,#000 100%)}
+#rotate svg{width:84px;height:84px;fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;animation:turn 2.4s var(--ease) infinite}
 @keyframes turn{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
-@keyframes turnBack{0%,20%{transform:rotate(-90deg)}60%,100%{transform:rotate(0)}}
-#rotateMenu svg{animation-name:turnBack}
-#rotate h2,#rotateMenu h2{margin:0;font:900 clamp(34px,10vw,48px)/1 var(--head);letter-spacing:-.03em}
-#rotate p,#rotateMenu p{margin:0;max-width:28ch;font:400 17px/1.5 var(--ui);color:var(--muted)}
+#rotate h2{margin:0;font:900 clamp(34px,10vw,48px)/1 var(--head);letter-spacing:-.03em}
+#rotate p{margin:0;max-width:28ch;font:400 17px/1.5 var(--ui);color:var(--muted)}
 @media (orientation:portrait){
   body.touch.playing #rotate{display:grid}
   body.touch.playing #stage,body.touch.playing #board,body.touch.playing #tools,body.touch.playing #chat,body.touch.playing #touch,body.touch.playing #goal,body.touch.playing #hint,body.touch.playing #hintMini{visibility:hidden}
 }
-@media (orientation:landscape) and (max-height:520px){body.touch:not(.playing) #rotateMenu{display:grid}}
 
 /* celular bloqueado: o estádio fica ao fundo e um aviso explica o motivo */
 #phoneGate{display:none}
-.phone #menu,.phone #audioBtn,.phone #volPanel,.phone #btnVol,.phone #touch,.phone #goal,.phone #board,.phone #tools,.phone #hint,.phone #hintMini,.phone #rotate,.phone #rotateMenu,.phone #chat{display:none!important}
+.phone #menu,.phone #audioBtn,.phone #volPanel,.phone #btnVol,.phone #touch,.phone #goal,.phone #board,.phone #tools,.phone #hint,.phone #hintMini,.phone #rotate,.phone #chat{display:none!important}
 .phone #stage{animation:none!important;scale:1!important;transition:none}
 .phone #phoneGate{position:fixed;inset:0;z-index:80;display:grid;grid-template-rows:minmax(0,1fr);justify-items:center;overflow:auto;
   background:linear-gradient(180deg,rgba(5,8,10,.5) 0,rgba(5,8,10,.1) 22%,rgba(5,8,10,.1) 50%,rgba(5,8,10,.7) 100%);
@@ -867,10 +871,7 @@ body.touch.playing #chat input{font-size:16px;padding:8px 14px}
   <div id="stick" role="application" aria-label="Direcional"><i id="stickKnob"></i></div>
   <button id="kickBtn" type="button" aria-label="Chutar">Chutar</button>
 </div>
-<section id="rotateMenu" class="screen" role="alert">
-  <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="8" width="24" height="48" rx="5"/><path d="M50 18c6 3 9 8 9 14M8 46c-4-4-5-9-4-14"/></svg>
-  <h2>Vire o Celular</h2><p>Deixe o celular em pé para ver o menu. Deite a tela só na hora de jogar.</p>
-</section>
+
 <section id="rotate" class="screen" role="alert">
   <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="8" width="24" height="48" rx="5"/><path d="M50 18c6 3 9 8 9 14M8 46c-4-4-5-9-4-14"/></svg>
   <h2>Gire o Celular</h2><p>O Gol de Placa fica melhor com a tela deitada.</p>
@@ -1455,30 +1456,47 @@ function perimeter(r, rad, step) {
 }
 
 const L = {W:0, H:0, dpr:1, s:1, cx:0, cy:0, rot:false, RW:0};
-let scene = null, sceneKey = '';
+let scene = null, sceneKey = '', menuDrawn = '';
+// Nitidez: o tamanho exato do canvas em pixels físicos (Chrome/Firefox informam pelo ResizeObserver; no Safari a conta abaixo já fecha).
+// Sem isso, telas de largura fracionária (ex.: 411,43 px no Android) faziam o navegador reamostrar o quadro inteiro, e a imagem ficava borrada.
+const box = {w:0, h:0, dw:0, dh:0};
+if (window.ResizeObserver) {
+  const ro = new ResizeObserver(es => {
+    const e = es[es.length - 1], c = e.contentBoxSize && (e.contentBoxSize[0] || e.contentBoxSize), d = e.devicePixelContentBoxSize && e.devicePixelContentBoxSize[0];
+    box.w = c ? c.inlineSize : e.contentRect.width; box.h = c ? c.blockSize : e.contentRect.height;
+    box.dw = d ? d.inlineSize : 0; box.dh = d ? d.blockSize : 0;
+    layout();
+  });
+  try { ro.observe(cv, {box:'device-pixel-content-box'}); } catch (e) { ro.observe(cv); }
+}
 
 function layout() {
   // (o teclado só muda a altura: se a largura mudou, o aparelho girou ou abriu, e o estádio precisa ser refeito mesmo com o campo focado)
   if (touchMode && document.activeElement && document.activeElement.matches('input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea') && L.RW && Math.abs((window.visualViewport ? visualViewport.width : innerWidth) - L.RW) < 2) return;     // o teclado do celular abre e fecha: não refaz o estádio enquanto digita (no menu ele girava e esticava o fundo)
   const vv = window.visualViewport;
   // com zoom de pinça (vv.scale > 1) a área visível encolhe: mede pela tela real, senão o estádio fica pequeno e cortado
-  const zoomed = vv && vv.scale > 1.01, de = document.documentElement;
-  const RW = Math.max(240, Math.round(zoomed ? de.clientWidth : vv ? vv.width : innerWidth)), RH = Math.max(240, Math.round(zoomed ? de.clientHeight : vv ? vv.height : innerHeight));
-  // nitidez: usa a densidade real da tela (celulares têm 3x), com teto de pixels para não pesar
-  const weak = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3;      // aparelho fraco: teto de 2x, o resto usa até 3x
-  let dpr = Math.min(window.devicePixelRatio || 1, weak ? 2 : 3);
+  // Mede o próprio canvas (que cobre a tela inteira): com zoom de pinça ou teclado aberto o tamanho dele não muda, e o estádio não encolhe nem estica.
+  const de = document.documentElement;
+  const RW = Math.max(240, box.w || cv.clientWidth || de.clientWidth), RH = Math.max(240, box.h || cv.clientHeight || de.clientHeight);
+  // nitidez: densidade real da tela (celulares têm 2,6x a 3x), com teto de pixels só para não pesar em aparelho fraco
+  const weak = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3;
+  const real = window.devicePixelRatio || 1;
+  let dpr = Math.min(real, 3);
   const maxPx = weak ? 3.2e6 : 5.5e6; if (RW * RH * dpr * dpr > maxPx) dpr = Math.max(1, Math.sqrt(maxPx / (RW * RH)));
-  cv.width = Math.round(RW * dpr); cv.height = Math.round(RH * dpr);
+  const exact = dpr === real && box.dw > 0;                 // pixel a pixel: usa o tamanho físico informado pelo navegador
+  const bw = exact ? box.dw : Math.round(RW * dpr), bh = exact ? box.dh : Math.round(RH * dpr);
+  if (cv.width !== bw) cv.width = bw; if (cv.height !== bh) cv.height = bh;
+  dpr = bw / RW;
   // Tela em pé fora da partida (menu e aviso do celular): o estádio é girado 90°, assim campo e arquibancada preenchem a tela alta inteira.
   // Na partida não gira: jogadores e bola são desenhados sem giro (e no celular em pé a partida já pede para girar o aparelho).
   const rot = RH > RW && (!g || g.demo);
   const W = rot ? RH : RW, H = rot ? RW : RH;
-  L.W = W; L.H = H; L.dpr = dpr; L.rot = rot; L.RW = RW;
+  L.W = W; L.H = H; L.dpr = dpr; L.rot = rot; L.RW = RW; L.bw = rot ? bh : bw; L.bh = rot ? bw : bh;
   const short = H < 520 || W < 700;
   L.s = short ? Math.min(W * 0.9 / (2 * (FW + GD)), H * 0.8 / (2 * FH)) : Math.min(W * 0.66 / (2 * (FW + GD)), H * 0.54 / (2 * FH));
   L.cx = W / 2; L.cy = H * (short ? 0.53 : 0.54);
   if (rot && document.documentElement.classList.contains('phone')) { L.s = Math.min(W * 0.52 / (2 * (FW + GD)), H * 0.64 / (2 * FH)); L.cx = W * 0.4; }      // campo inteiro à vista, acima do card
-  sceneKey = ''; spriteCache.clear();
+  sceneKey = ''; menuDrawn = ''; spriteCache.clear();
   if (document.documentElement.classList.contains('phone')) requestAnimationFrame(draw);     // com o aviso não há laço de animação: redesenha o fundo depois de cada ajuste
 }
 
@@ -1528,7 +1546,7 @@ function paintGoal(x, sd, fx) {
 function buildScene(homeIdx, neutral, stIdx) {
   const {W, H, dpr, s, cx, cy} = L;
   const team = TEAMS[homeIdx], st = STADIUMS[TEAMS[stIdx >= 0 ? stIdx : homeIdx].st], rnd = mulberry(homeIdx * 977 + 13);
-  const c = document.createElement('canvas'); c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+  const c = document.createElement('canvas'); c.width = L.bw || Math.round(W * dpr); c.height = L.bh || Math.round(H * dpr);     // mesmo tamanho do canvas da tela: copiado 1:1, sem reamostrar
   const x = c.getContext('2d'); x.scale(dpr, dpr);
   const kit = neutral ? {cols:['#3cf28f', '#ffffff'], pat:'h', txt:'#000000'} : mainKit(team);
 
@@ -1751,8 +1769,10 @@ function playerSprite(p, kit) {
   e = {cvs, ox:half, oy:top, w:cw / sc, h:ch / sc}; spriteCache.set(key, e); return e;
 }
 function drawPlayer(p, kit) {
-  const e = playerSprite(p, kit), k = Math.max(1, L.s * L.dpr);
-  const x = Math.round(p.x * k) / k, y = Math.round(p.y * k) / k;
+  // Parado: alinhado ao pixel do aparelho (máxima nitidez). Andando: posição exata, sem arredondar; arredondar fazia o jogador
+  // ficar no mesmo pixel num quadro e pular dois no outro (tranco visível em telas de 90-144 Hz).
+  const e = playerSprite(p, kit), k = Math.max(1, L.s * L.dpr), still = p.px === undefined || (p.x === p.px && p.y === p.py);
+  const x = still ? Math.round(p.x * k) / k : p.x, y = still ? Math.round(p.y * k) / k : p.y;
   ctx.drawImage(e.cvs, x - e.ox, y - e.oy, e.w, e.h);
 }
 
@@ -1804,18 +1824,28 @@ function draw() {
   const venue = g ? g.venue : sel[ui.home], stIdx = g ? g.stIdx : ui.st;
   const neutral = (!g || g.demo) && (ui.step === 'splash' || !ui.net);     // criando ou entrando numa sala ainda não há mandante: fundo neutro
   const key = venue + '/' + stIdx + '|' + L.W + 'x' + L.H + '|' + L.dpr + '|' + fieldKey + '|' + (neutral ? 'n' : 'c');
-  if (key !== sceneKey) { scene = buildScene(venue, neutral, stIdx); sceneKey = key; }
-  if (L.rot) ctx.setTransform(0, 1, -1, 0, L.RW * L.dpr, 0); else ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const rebuilt = key !== sceneKey;
+  if (rebuilt) { scene = buildScene(venue, neutral, stIdx); sceneKey = key; }
+  const menu = !g || g.demo;
+  if (menu && !rebuilt && menuDrawn === key) return;        // menu parado: o quadro já está na tela; redesenhar 60x por segundo só gastava bateria (e o desfoque do menu era refeito a cada quadro)
+  if (L.rot) ctx.setTransform(0, 1, -1, 0, cv.width, 0); else ctx.setTransform(1, 0, 0, 1, 0, 0);
   ctx.drawImage(scene, 0, 0);
   ctx.setTransform(L.dpr, 0, 0, L.dpr, 0, 0);
-  if (!g || g.demo) return;          // no menu aparece só o estádio, sem jogadores nem bola
+  menuDrawn = menu ? key : '';
+  if (menu) return;          // no menu aparece só o estádio, sem jogadores nem bola
   let sx = 0, sy = 0;
   if (g.shake > 0) { const m = g.shake * 0.28; sx = (Math.random() - 0.5) * m; sy = (Math.random() - 0.5) * m; g.shake--; }
   ctx.save(); ctx.translate(L.cx + sx, L.cy + sy); ctx.scale(L.s, L.s);
   if (g.netFx) { const age = (performance.now() - g.netFx.t0) / 1000; if (age < 2.4) paintGoal(ctx, g.netFx.side, {age, y:g.netFx.y, color:g.netFx.color}); else g.netFx = null; }
   if (g.state === 'kickoff') drawKickoff();
+  // Interpolação: a física anda em passos fixos de 60 Hz; o quadro mostra o ponto entre o passo anterior e o atual (renderAlpha),
+  // então a imagem desliza igual em telas de 60, 90, 120 ou 144 Hz, sem quadros repetidos nem trancos. Saltos (recomeço após gol) não são interpolados.
+  const a = renderAlpha, held = [];
+  const at = o => { if (a < 1 && o.px !== undefined) { const dx = o.x - o.px, dy = o.y - o.py; if (dx * dx + dy * dy < 1600) { held.push([o, o.x, o.y]); o.x = o.px + dx * a; o.y = o.py + dy * a; } } };
+  g.players.forEach(at); at(g.ball);
   g.players.forEach(p => { if (!p.gone) drawPlayer(p, g.kits[p.team]); });
   drawBall(g.ball);
+  held.forEach(([o, x, y]) => { o.x = x; o.y = y; });
   ctx.restore();
 
   if (confetti.length) {
@@ -2598,14 +2628,17 @@ function onGuestData(n, d, timer) {
 
 function applySnap(d) {
   if (!g || g.net !== 'guest') return;
+  const now = performance.now();
+  if (g.snapIn) g.snapDt = clamp((g.snapDt || 33) * 0.8 + (now - g.snapIn) * 0.2, 16, 120);     // intervalo médio entre mensagens
+  g.snapIn = now;
+  g.snapT = g.placedT || now;                                     // o deslize parte de onde a peça foi desenhada por último, e do instante desse quadro (sem perder o tempo até a mensagem chegar)
+  const aim = (o, x, y) => { if (o.tx === undefined || Math.hypot(x - o.x, y - o.y) > 60) { o.x = x; o.y = y; } o.fx = o.x; o.fy = o.y; o.tx = x; o.ty = y; };   // salto grande (recomeço): vai direto
   d.p.forEach((a, i) => {
     const p = g.players[i];
-    if (p.tx === undefined) { p.x = a[0]; p.y = a[1]; }
-    p.tx = a[0]; p.ty = a[1]; p.kick = !!a[3];
+    aim(p, a[0], a[1]); p.kick = !!a[3];
     if (a[2]) { if (!(p.flash > 0)) audio.kick(); p.flash = 8; }      // chute visto pelo visitante: o som toca uma vez, no começo do brilho
   });
-  const b = g.ball; if (b.tx === undefined) { b.x = d.b[0]; b.y = d.b[1]; }
-  b.tx = d.b[0]; b.ty = d.b[1];
+  aim(g.ball, d.b[0], d.b[1]);
   g.score = d.sc; g.time = d.tm; g.ot = d.ot; g.overtime = !!d.ovt; g.state = d.st; if (d.ko !== undefined) g.koTeam = d.ko;
   if (d.st !== 'goal' && !$('goal').hidden) $('goal').hidden = true;
 }
@@ -2617,9 +2650,14 @@ function hostSend() {
   netSend({t:'s', p:g.players.map(p => [r1(p.x), r1(p.y), p.flash > 0 ? 1 : 0, p.kick ? 1 : 0]), b:[r1(b.x), r1(b.y)],
     sc:g.score, tm:Math.round(g.time * 100) / 100, ot:Math.round(g.ot * 100) / 100, ovt:g.overtime ? 1 : 0, st:g.state, ko:g.koTeam});
 }
-function guestStep() {                                       // suaviza o que chega a ~30 Hz para 60 quadros por segundo
-  g.players.forEach(p => { if (p.tx !== undefined) { p.x += (p.tx - p.x) * 0.4; p.y += (p.ty - p.y) * 0.4; } if (p.flash > 0) p.flash--; });
-  const b = g.ball; if (b.tx !== undefined) { b.x += (b.tx - b.x) * 0.55; b.y += (b.ty - b.y) * 0.55; }
+function guestStep() { g.players.forEach(p => { if (p.flash > 0) p.flash--; }); }     // passo fixo do visitante: só o brilho do chute
+// Visitante: o anfitrião manda a partida ~30 vezes por segundo. A cada quadro (qualquer taxa de tela) cada peça desliza em velocidade
+// constante do ponto onde estava até a posição nova, no intervalo médio entre as mensagens. Antes era um puxão a cada mensagem (parecia 30 Hz).
+function guestPlace(now) {
+  const k = clamp((now - (g.snapT || now)) / ((g.snapDt || 33) * 1.2), 0, 1);     // 20% de folga: mensagem que chega um pouco atrasada não faz a peça parar e dar tranco
+  const go = o => { if (o.tx !== undefined) { o.x = o.fx + (o.tx - o.fx) * k; o.y = o.fy + (o.ty - o.fy) * k; } };
+  g.players.forEach(go); go(g.ball);
+  g.placedT = now;
 }
 let lastIn = '', lastInT = 0;
 function sendInput(now) {
@@ -2873,14 +2911,38 @@ if (window.visualViewport) visualViewport.addEventListener('resize', layout);
 function relayout() { layout(); requestAnimationFrame(layout); setTimeout(layout, 300); }
 if (screen.orientation && screen.orientation.addEventListener) screen.orientation.addEventListener('change', relayout); else addEventListener('orientationchange', relayout);
 document.addEventListener('focusout', () => { if (touchMode) setTimeout(layout, 150); });      // o teclado fechou: refaz com a tela inteira
+// Teclado do celular nos menus: com ele aberto, a tela visível encolhe. Marca body.kb (o menu fica compacto: sem logo nem botão de som),
+// leva o campo em foco para o meio da área visível e, quando o teclado fecha, desfaz qualquer zoom que tenha sobrado (a tela não fica 'enorme').
+const isTyping = () => { const a = document.activeElement; return !!(a && a.matches('input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea')); };
+function kbCheck() {
+  if (!touchMode || !window.visualViewport) return;
+  const open = isTyping() && visualViewport.height < innerHeight * 0.8;
+  if (open !== document.body.classList.contains('kb')) document.body.classList.toggle('kb', open);
+  if (open) setTimeout(() => { if (isTyping()) document.activeElement.scrollIntoView({block:'center', behavior:'smooth'}); }, 60);
+}
+if (window.visualViewport) visualViewport.addEventListener('resize', kbCheck);
+document.addEventListener('focusin', () => setTimeout(kbCheck, 350));
+document.addEventListener('focusout', () => setTimeout(() => {
+  kbCheck();
+  if (touchMode && !zoomLocked && !isTyping() && window.visualViewport && visualViewport.scale > 1.01) {     // sobrou zoom: trava por um instante (o navegador volta a 100%) e libera de novo
+    $('vp').setAttribute('content', VP_BASE + ',maximum-scale=1');
+    setTimeout(() => { if (!zoomLocked) $('vp').setAttribute('content', VP_BASE); }, 400);
+  }
+}, 250));
 
-let last = performance.now(), acc = 0;
+let last = performance.now(), acc = 0, renderAlpha = 1;
 function frame(now) {
   acc += Math.min(now - last, 50); last = now;                    // no máximo 3 passos por quadro: aparelho lento perde tempo de jogo em vez de travar
+  const live = g && !g.demo, guest = live && g.net === 'guest';
   while (acc >= 1000 / 60) {
-    if (g && !g.demo) { if (g.net === 'guest') guestStep(); else { step(); if (g.net === 'host' && !g.paused) hostSend(); } }
+    if (live) {
+      if (guest) guestStep();
+      else { g.players.forEach(p => { p.px = p.x; p.py = p.y; }); g.ball.px = g.ball.x; g.ball.py = g.ball.y; step(); if (g.net === 'host' && !g.paused) hostSend(); }
+    }
     acc -= 1000 / 60;
   }
+  if (guest) guestPlace(now);
+  renderAlpha = live && !guest ? acc / (1000 / 60) : 1;         // fração do próximo passo já decorrida: o desenho interpola até ela
   sendInput(now);
   draw(); updateHud();
   requestAnimationFrame(frame);
