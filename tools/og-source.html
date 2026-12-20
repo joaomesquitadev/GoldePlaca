@@ -21,23 +21,27 @@ fetch('/index.html?og=' + Date.now()).then(r => r.text()).then(html => {
     const st = doc.createElement('style');
     st.textContent = `
       #hint,#hintMini,#tools,#chat,#audioBtn,#touch,#volPanel,#pause,#goal,#board{display:none!important}
+      /* Discord e WhatsApp mostram a imagem com ~1/3 do tamanho: todo texto precisa de 40px ou mais aqui para continuar legível na miniatura.
+         Texto à esquerda sobre fundo escuro; a partida aparece à direita, sem disputar com as letras. */
+      #stage{animation:none!important;transition:none!important;scale:1!important;transform:translateX(330px) scale(1.12);transform-origin:50% 50%}
       .og-shade{position:fixed;inset:0;z-index:8;pointer-events:none;
-        background:linear-gradient(180deg,rgba(5,8,10,0) 30%,rgba(5,8,10,.55) 58%,rgba(5,8,10,.94) 100%),
-                   radial-gradient(ellipse 90% 70% at 50% 35%,transparent 40%,rgba(5,8,10,.55))}
-      .og{position:fixed;z-index:9;left:0;right:0;bottom:44px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;color:var(--text);font-family:var(--ui)}
-      .og h1{display:flex;align-items:center;gap:.14em;margin:0;font:900 104px/.95 var(--ui);letter-spacing:-.045em;word-spacing:.1em;text-shadow:0 14px 50px rgba(0,0,0,.75)}
-      .og h1 img{width:.74em;height:.74em;filter:drop-shadow(0 8px 24px rgba(60,242,143,.45))}
-      .og p{margin:0;font:500 30px/1.2 var(--ui);letter-spacing:-.005em;color:rgba(243,247,245,.92);text-shadow:0 4px 20px rgba(0,0,0,.8)}
-      .og ul{display:flex;gap:10px;margin:6px 0 0;padding:0;list-style:none}
-      .og li{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border:1px solid var(--line-2);border-radius:var(--pill);background:rgba(5,8,10,.72);font:600 20px/1.2 var(--ui);color:var(--muted)}
-      .og li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}`;
+        background:linear-gradient(90deg,rgba(5,8,10,.97) 0%,rgba(5,8,10,.93) 40%,rgba(5,8,10,.55) 58%,rgba(5,8,10,0) 74%),
+                   linear-gradient(180deg,rgba(5,8,10,.35),transparent 22%,transparent 78%,rgba(5,8,10,.5))}
+      .og{position:fixed;z-index:9;left:72px;top:0;bottom:0;width:640px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:30px;color:var(--text);font-family:var(--ui)}
+      .og h1{display:flex;align-items:center;gap:.16em;margin:0;font:900 112px/.9 var(--ui);letter-spacing:-.05em;word-spacing:.08em;white-space:nowrap;text-shadow:0 14px 50px rgba(0,0,0,.75)}
+      .og h1 img{width:.8em;height:.8em;flex:none;filter:drop-shadow(0 8px 24px rgba(60,242,143,.5))}
+      .og p{margin:0;font:600 48px/1.12 var(--ui);letter-spacing:-.02em;color:#f3f7f5}
+      .og p b{color:var(--accent);font-weight:800}
+      .og ul{display:flex;flex-direction:column;gap:14px;margin:4px 0 0;padding:0;list-style:none}
+      .og li{display:flex;align-items:center;gap:16px;font:700 36px/1.1 var(--ui);color:rgba(243,247,245,.88)}
+      .og li::before{content:"";width:16px;height:16px;flex:none;border-radius:50%;background:var(--accent);box-shadow:0 0 18px var(--accent)}`;
     doc.head.appendChild(st);
     const src = doc.querySelector('.brand').src;
     const shade = doc.createElement('div'); shade.className = 'og-shade'; doc.body.appendChild(shade);
     const box = doc.createElement('div'); box.className = 'og';
     box.innerHTML = `<h1><img alt="" src="${src}"><span>Gol de <span class="grad">Placa</span></span></h1>
-      <p>Futebol online com os amigos, direto no navegador</p>
-      <ul><li>13 Clubes e Estádios</li><li>Salas de até 5x5</li><li>Entre por Código</li></ul>`;
+      <p>Futebol online com os amigos, <b>direto no navegador</b></p>
+      <ul><li>13 clubes e estádios</li><li>Salas de 1x1 até 5x5</li><li>Entre pelo código da sala</li></ul>`;
     doc.body.appendChild(box);
   }, 600);
 });

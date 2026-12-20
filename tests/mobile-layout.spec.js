@@ -30,6 +30,11 @@ for (const phone of PHONES) {
     test('de pé, as telas do menu cabem na largura e todo toque tem alvo de dedo', async ({ browser }) => {
       const { page, finger } = await openPhone(browser, { phone });
       expect(await layoutProblems(page), 'abertura').toEqual([]);
+      // o logo cabe numa linha só e não fica embaixo do botão de volume
+      const logo = await page.locator('.logo').boundingBox(), vol = await page.locator('#audioBtn').boundingBox();
+      const logoSize = await page.locator('.logo').evaluate(el => parseFloat(getComputedStyle(el).fontSize));
+      expect(logo.height, 'logo numa linha').toBeLessThan(logoSize * 1.5);
+      expect(logo.y >= vol.y + vol.height || logo.x + logo.width <= vol.x, 'logo longe do botão de volume').toBe(true);
 
       await finger.tapOn(page.getByRole('button', { name: 'Jogar' }).first());
       await expect(page.locator('#hostBox')).toBeVisible();
