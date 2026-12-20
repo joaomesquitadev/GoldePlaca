@@ -38,3 +38,7 @@ desktop.ini
 
 # Impeccable
 .impeccable/
+
+# Testes (Playwright)
+test-results/
+playwright-report/

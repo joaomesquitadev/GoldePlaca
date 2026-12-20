@@ -1,0 +1,13 @@
+{
+  "name": "gol-de-placa",
+  "private": true,
+  "description": "Jogo de futebol de navegador. O jogo é só o index.html; este pacote existe para os testes automáticos.",
+  "scripts": {
+    "serve": "node tools/serve.js",
+    "test": "playwright test",
+    "test:headed": "playwright test --headed"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}

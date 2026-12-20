@@ -1,10 +1,13 @@
 <!doctype html>
 <meta charset="utf-8">
-<!-- Fonte da imagem de compartilhamento (assets/og-image.jpg, 1200x630): uma partida de verdade, com o placar do jogo.
-     Com o jogo rodando em http://localhost:8765/, gere com:
-     msedge --headless --screenshot=assets/og-image.png --window-size=1200,630 --virtual-time-budget=9000 http://localhost:8765/tools/og-source.html
-     e converta o PNG em JPG. -->
-<style>html,body{margin:0;background:#000;overflow:hidden}iframe{border:0;width:1200px;height:630px;display:block}</style>
+<!-- Fonte da imagem de compartilhamento (assets/og-image.jpg, 1200x630) usada no Discord, WhatsApp, Telegram e X:
+     uma partida de verdade ao fundo, no visual atual do jogo, com a marca grande o bastante para ler na miniatura.
+     O placar fica de fora de propósito: sem siglas de clubes reais na imagem de divulgação.
+     Com o jogo servido na raiz do projeto (ex.: http://localhost:5500/), gere com:
+     msedge --headless --hide-scrollbars --screenshot=og.png --window-size=1200,630 --virtual-time-budget=6000 http://localhost:5500/tools/og-source.html
+     e converta o PNG em JPG (qualidade ~88). Ao trocar a imagem, aumente o ?v= de og:image e twitter:image no index.html
+     para o Discord buscar a nova em vez de mostrar a antiga do cache. -->
+<style>html,body{margin:0;background:#05080a;overflow:hidden}iframe{border:0;width:1200px;height:630px;display:block}</style>
 <iframe id="f"></iframe>
 <script>
 const f = document.getElementById('f');
@@ -12,24 +15,30 @@ fetch('/index.html?og=' + Date.now()).then(r => r.text()).then(html => {
   const i = html.lastIndexOf('})();');
   html = html.slice(0, i) + 'window.__og = {beginMatch, get g() { return g; }};\n' + html.slice(i);   // só aqui: dá acesso à partida para a captura
   const d = f.contentDocument; d.open(); d.write(html); d.close();
-  f.addEventListener('load', () => {});
   setTimeout(() => {
     const w = f.contentWindow, doc = f.contentDocument;
     w.__og.beginMatch(undefined, 0, 1, 180, 1.4);
     const st = doc.createElement('style');
     st.textContent = `
-      #hint,#hintMini,#tools,#chat,#audioBtn,#touch,#volPanel{display:none!important}
-      .og{position:fixed;z-index:9;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:18px;padding:12px 30px 12px 16px;border:1px solid rgba(161,254,160,.55);border-radius:100px;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;font-family:Outfit,system-ui,sans-serif;box-shadow:0 18px 40px -16px rgba(0,0,0,.9)}
-      .og img{width:56px;height:56px;display:block}
-      .og b{display:block;font:900 40px/1 Outfit,system-ui,sans-serif;letter-spacing:-.04em;word-spacing:.1em}
-      .og b i{font-style:normal;color:#a1fea0}
-      .og span{display:block;margin-top:5px;font:400 17px/1 Outfit,system-ui,sans-serif;letter-spacing:.04em;color:rgba(255,255,255,.78)}`;
+      #hint,#hintMini,#tools,#chat,#audioBtn,#touch,#volPanel,#pause,#goal,#board{display:none!important}
+      .og-shade{position:fixed;inset:0;z-index:8;pointer-events:none;
+        background:linear-gradient(180deg,rgba(5,8,10,0) 30%,rgba(5,8,10,.55) 58%,rgba(5,8,10,.94) 100%),
+                   radial-gradient(ellipse 90% 70% at 50% 35%,transparent 40%,rgba(5,8,10,.55))}
+      .og{position:fixed;z-index:9;left:0;right:0;bottom:44px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;color:var(--text);font-family:var(--ui)}
+      .og h1{display:flex;align-items:center;gap:.14em;margin:0;font:900 104px/.95 var(--ui);letter-spacing:-.045em;word-spacing:.1em;text-shadow:0 14px 50px rgba(0,0,0,.75)}
+      .og h1 img{width:.74em;height:.74em;filter:drop-shadow(0 8px 24px rgba(60,242,143,.45))}
+      .og p{margin:0;font:500 30px/1.2 var(--ui);letter-spacing:-.005em;color:rgba(243,247,245,.92);text-shadow:0 4px 20px rgba(0,0,0,.8)}
+      .og ul{display:flex;gap:10px;margin:6px 0 0;padding:0;list-style:none}
+      .og li{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;border:1px solid var(--line-2);border-radius:var(--pill);background:rgba(5,8,10,.72);font:600 20px/1.2 var(--ui);color:var(--muted)}
+      .og li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}`;
     doc.head.appendChild(st);
-    const ic = doc.querySelector('link[rel=icon][type="image/svg+xml"]'), src = ic && ic.href;
+    const src = doc.querySelector('.brand').src;
+    const shade = doc.createElement('div'); shade.className = 'og-shade'; doc.body.appendChild(shade);
     const box = doc.createElement('div'); box.className = 'og';
-    box.innerHTML = `${src ? `<img alt="" src="${src}">` : ''}<div><b>Gol de <i>Placa</i></b><span>Futebol online com os amigos</span></div>`;
+    box.innerHTML = `<h1><img alt="" src="${src}"><span>Gol de <span class="grad">Placa</span></span></h1>
+      <p>Futebol online com os amigos, direto no navegador</p>
+      <ul><li>13 Clubes e Estádios</li><li>Salas de até 5x5</li><li>Entre por Código</li></ul>`;
     doc.body.appendChild(box);
-    const g = w.__og.g; g.score = [2, 1]; g.time = 180 - 74;
   }, 600);
 });
 </script>
